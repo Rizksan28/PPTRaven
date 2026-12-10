@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raven Pitch Deck | UI Lanjut Kelompok 5</title>
+<meta name="description" content="Pitch deck Tugas Besar UI Lanjut Kelompok 5: Raven, website agency digital berbasis Vue 3 dan Supabase.">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<noscript><p style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#FAF8F5;color:#0A0A0F;font:24px sans-serif">Presentasi ini membutuhkan JavaScript. Aktifkan JavaScript lalu muat ulang halaman.</p></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+</defs></svg>
+
+<main id="stage">
+  <div class="grain" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"><i></i></div>
+  <div id="brand"><b>raven<i>.</i></b><span>Kelompok 5 · UI Lanjut</span></div>
+
+  <!-- 01 COVER -->
+  <section class="slide" id="cover" data-title="Pembuka" aria-label="Pembuka">
+    <div class="op">
+      <div class="eyebrow" data-a style="--i:0">Pitch deck · Kelompok 5</div>
+      <div class="wm" data-a style="--i:1">raven<i>.</i></div>
+      <p class="op-sub" data-a style="--i:2">Agency digital untuk perusahaan yang butuh <b>website, platform, dan desain UI/UX.</b></p>
+      <dl class="op-meta" data-a style="--i:3">
+        <div><dt>Mata kuliah</dt><dd>UI Lanjut · Tugas Besar</dd></div>
+        <div><dt>Periode</dt><dd>5 Nov – 16 Des 2026</dd></div>
+        <div><dt>Website</dt><dd>raven-incorporate.vercel.app</dd></div>
+        <div><dt>Repository</dt><dd>github.com/Rizksan28/proyek-raven-kelompok-5</dd></div>
+      </dl>
+    </div>
+    <div class="hv" data-a style="--i:2" data-keep-cursor>
+      <div class="hv-block" aria-hidden="true"></div>
+      <ol class="hv-steps" id="hvSteps" aria-label="Cara kerja Raven"></ol>
+      <img class="hv-building" src="img/building.svg" alt="" aria-hidden="true">
+    </div>
+    <div class="op-team card" data-a style="--i:4">
+      <div class="who"><b>Kelompok 5</b><span>Raven Digital Agency<br>4 anggota, 4 peran</span></div>
+      <div id="coverTeam" style="display:contents"></div>
+    </div>
+  </section>
+
+  <!-- 02 OVERVIEW -->
+  <section class="slide" id="overview-s" data-title="Project overview" aria-label="Project overview">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">01 · Project overview</div><h2 class="title" data-a style="--i:1">Dari portofolio kelompok <em>menjadi agency.</em></h2></header>
+    <div class="s-body ov2">
+      <div class="ov2-l">
+        <div class="card" data-a style="--i:2"><span class="ii"><svg class="ic"><use href="#i-history"/></svg></span><h3>Latar belakang</h3><p>Awalnya website portofolio kelompok, lalu diarahkan ulang menjadi website agency setelah revisi dosen. Raven adalah vendornya.</p></div>
+        <div class="card" data-a style="--i:3"><span class="ii"><svg class="ic"><use href="#i-target"/></svg></span><h3>Tujuan</h3><p>Membantu perusahaan mengenali Raven beserta layanan, karya, dan timnya lewat website.</p></div>
+        <div class="card" data-a style="--i:4"><span class="ii"><svg class="ic"><use href="#i-users"/></svg></span><h3>Target pengguna</h3><p>Perusahaan yang butuh website, platform, atau UI/UX, serta dosen yang menilai.</p></div>
+      </div>
+      <div class="ov2-r">
+        <div class="browser" data-a style="--i:3"><div class="bar"><i></i><i></i><i></i><span>raven-incorporate.vercel.app</span></div><img src="img/raven-home.png" alt="Halaman Home Raven"></div>
+        <div class="stats" data-a style="--i:4">
+          <div class="card"><b data-count="7">0</b><span>karya dengan detail</span></div>
+          <div class="card"><b data-count="6">0</b><span>halaman publik</span></div>
+          <div class="card"><b data-count="4">0</b><span>anggota tim</span></div>
+          <div class="card"><b data-count="2">0</b><span>bahasa (ID/EN)</span></div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 03 TIM -->
+  <section class="slide" id="tim" data-title="Identitas tim" aria-label="Identitas tim">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">01 · Identitas tim</div><h2 class="title" data-a style="--i:1">Empat orang, <em>satu agency.</em></h2></header>
+    <div class="s-body tm">
+      <div class="tm-g" id="tmG" data-a style="--i:2"></div>
+      <div class="tm-d card" id="tmD" data-a style="--i:3"></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 04 PROBLEM -->
+  <section class="slide" id="masalah" data-steps="4" data-title="User problem &amp; solusi" aria-label="User problem dan solusi">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">02 · User problem &amp; solusi</div><h2 class="title" data-a style="--i:1">Perusahaan butuh <em>bukti, bukan janji.</em></h2></header>
+    <div class="s-body ps">
+      <div class="ps-h" data-a style="--i:2"><span>Masalah pengguna</span><span></span><span>Jawaban Raven</span></div>
+      <div class="ps-r" data-a style="--i:2">
+        <div class="card p"><h3>Sulit menilai sebuah vendor.</h3><p>Klien tidak tahu layanan apa yang ditawarkan dan bagaimana prosesnya.</p></div>
+        <div class="arr" data-from="1">→</div>
+        <div class="card s" data-from="1"><h3>Services dan proses kerja yang jelas.</h3><p>Layanan, cara kerja, dan target klien dijelaskan di satu halaman.</p><span class="tag b">FR-04</span></div>
+      </div>
+      <div class="ps-r" data-a style="--i:3">
+        <div class="card p"><h3>Karya tanpa konteks.</h3><p>Screenshot saja tidak menjelaskan siapa mengerjakan bagian apa.</p></div>
+        <div class="arr" data-from="2">→</div>
+        <div class="card s" data-from="2"><h3>Detail karya dengan kontribusi anggota.</h3><p>Tiap karya punya latar, fitur, teknologi, dan "siapa mengerjakan apa".</p><span class="tag b">FR-02 · FR-03</span></div>
+      </div>
+      <div class="ps-r" data-a style="--i:4">
+        <div class="card p"><h3>Konten sulit diperbarui.</h3><p>Menambah karya atau anggota berarti harus mengubah kode.</p></div>
+        <div class="arr" data-from="3">→</div>
+        <div class="card s" data-from="3"><h3>Modul /admin berbasis Supabase.</h3><p>Tambah, ubah, hapus, dan urutkan konten tanpa coding, langsung tampil.</p><span class="tag b">FR-06 · FR-07</span></div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 05 DESIGN -->
+  <section class="slide" id="desain" data-title="UI design" aria-label="UI design dan prinsip desain">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">03 · UI design &amp; prinsip desain</div><h2 class="title" data-a style="--i:1">Satu sistem visual, <em>satu aksen.</em></h2></header>
+    <div class="s-body ds">
+      <div class="ds-l">
+        <div class="tok" id="tok" data-a style="--i:2"></div>
+        <div class="card type" data-a style="--i:3"><div class="aa">Aa Plus Jakarta Sans</div><p>ExtraBold untuk judul dan teks isi. Satu keluarga huruf di semua halaman.</p></div>
+        <div class="card ds-note" id="tokNote" data-a style="--i:4"></div>
+      </div>
+      <div class="ds-r">
+        <div class="seg" id="shotSeg" data-a style="--i:2"><button class="is-on" data-v="home">Home</button><button data-v="services">Services</button><button data-v="team">Team</button><button data-v="cover">Karya</button></div>
+        <div class="browser" data-a style="--i:3"><div class="bar"><i></i><i></i><i></i><span id="shotUrl">raven-incorporate.vercel.app/</span></div>
+          <div class="shots" id="shots">
+            <img class="on" data-v="home" src="img/raven-home.png" alt="Halaman Home Raven">
+            <img data-v="services" src="img/raven-services.png" alt="Halaman Services Raven">
+            <img data-v="team" src="img/raven-team.png" alt="Halaman Team Raven">
+            <img data-v="cover" src="img/raven-work.png" alt="Detail karya Raven Website">
+          </div></div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 06 HEURISTIK -->
+  <section class="slide" id="heuristik" data-title="Heuristik usability" aria-label="Desain interaksi dan heuristik">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">03 · Desain interaksi</div><h2 class="title" data-a style="--i:1">Heuristik yang <em>benar-benar dipakai.</em></h2></header>
+    <div class="s-body hx">
+      <div class="hx-g" id="hxG" data-a style="--i:2"></div>
+      <div class="hx-d card" id="hxD" data-a style="--i:3"></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 07 ARSITEKTUR -->
+  <section class="slide" id="arsitektur" data-title="Component architecture" aria-label="Arsitektur komponen">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">04 · Component architecture</div><h2 class="title" data-a style="--i:1">Folder per fitur, <em>komponen bersama di shared/.</em></h2></header>
+    <div class="s-body ar">
+      <div class="tree card" id="tree" data-a style="--i:2"></div>
+      <div class="ar-d">
+        <div class="card" id="arD" data-a style="--i:3"></div>
+<pre class="code" data-a style="--i:4"><span class="c">&lt;!-- features/home/HomePage.vue: halaman = susunan komponen --&gt;</span>
+&lt;<span class="k">HeroSection</span> /&gt;   &lt;<span class="k">StatsRow</span> /&gt;   &lt;<span class="k">ServicesWorks</span> /&gt;   &lt;<span class="k">WhyRaven</span> /&gt;
+&lt;<span class="k">ProcessSteps</span> /&gt;  &lt;<span class="k">TeamTeaser</span> /&gt; &lt;<span class="k">CtaBand</span> /&gt;   <span class="c">← dari shared/sections</span></pre>
+        <div class="rules" data-a style="--i:5">
+          <div class="card"><b>Konten terpisah</b><span>Teks di file <code class="ccode">*.data.js</code>, tampilan di <code class="ccode">.vue</code>.</span></div>
+          <div class="card"><b>Lazy route</b><span>Tiap halaman dimuat saat dibuka lewat <code class="ccode">import()</code>.</span></div>
+          <div class="card"><b>Mode Belajar</b><span>Tooltip tiap komponen: file, konsep, penjelasan.</span></div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 08 REUSABLE -->
+  <section class="slide" id="reusable" data-title="Reusable component" aria-label="Contoh reusable component">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">04 · Reusable component</div><h2 class="title" data-a style="--i:1">BaseButton: <em>satu komponen, banyak peran.</em></h2></header>
+    <div class="s-body pg" data-keep-cursor>
+      <div class="pg-l">
+        <div class="card ctl" data-a style="--i:2">
+          <div class="row"><span class="label">Tujuan</span><div class="seg" id="pgTo"><button class="is-on" data-v="to">to="/work"</button><button data-v="href">href="…"</button><button data-v="none">(kosong)</button></div></div>
+          <div class="row"><span class="label">variant</span><div class="seg" id="pgVar"><button class="is-on" data-v="primary">primary</button><button data-v="secondary">secondary</button><button data-v="light">light</button></div></div>
+          <div class="row"><span class="label">arrow</span><div class="seg" id="pgArr"><button class="is-on" data-v="0">false</button><button data-v="1">true</button></div></div>
+        </div>
+        <div class="preview" data-a style="--i:3"><span class="label">Pratinjau</span><span class="rb primary" id="pgBtn">Lihat karya</span></div>
+      </div>
+      <div class="pg-r">
+        <pre class="code" id="pgCode" data-a style="--i:2"></pre>
+        <div class="card pg-out" data-a style="--i:3"><span>Dirender sebagai</span><b id="pgTag">&lt;RouterLink&gt;</b></div>
+        <pre class="code" data-a style="--i:4;font-size:17px"><span class="c">// shared/ui/BaseButton.vue</span>
+&lt;<span class="k">component</span> :is="to ? <span class="s">'RouterLink'</span> : href ? <span class="s">'a'</span> : <span class="s">'button'</span>"
+  :class="styles[variant]"&gt;&lt;<span class="k">slot</span> /&gt;&lt;/<span class="k">component</span>&gt;</pre>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 09 USER FLOW -->
+  <section class="slide" id="flow" data-steps="5" data-title="User flow" aria-label="User flow">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">05 · User flow</div><h2 class="title" data-a style="--i:1">Jalur utama <em>seorang calon klien.</em></h2></header>
+    <div class="s-body fl">
+      <div class="fl-track" data-a style="--i:2">
+        <svg viewBox="0 0 1728 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125H1728" stroke="#E5E1D9" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+        <div class="fl-nodes" id="flN"></div>
+      </div>
+      <div class="fl-d" id="flD"></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 10 STATE -->
+  <section class="slide" id="state" data-title="State management" aria-label="State management">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">05 · State management</div><h2 class="title" data-a style="--i:1">State berubah, <em>UI ikut berubah.</em></h2></header>
+    <div class="s-body st" data-keep-cursor>
+      <div class="st-l">
+        <div class="mock" id="mock" data-st="idle" data-a style="--i:2">
+          <div class="bar2"><h4 data-id="Ceritakan proyekmu" data-en="Tell us about your project">Ceritakan proyekmu</h4><div class="lang" id="mLang"><button class="is-on" data-v="id">ID</button><button data-v="en">EN</button></div></div>
+          <div><label data-id="Nama" data-en="Name">Nama</label><div class="in">PT Contoh Sejahtera</div></div>
+          <div><label>Email</label><div class="in">halo@contoh.id</div></div>
+          <div><label data-id="Ceritakan singkat" data-en="Tell us briefly">Ceritakan singkat</label><div class="in ta" data-id="Kami butuh website company profile..." data-en="We need a company profile website...">Kami butuh website company profile...</div></div>
+          <p class="note ok" role="status" data-id="Pesan terkirim. Kami akan membalas lewat email." data-en="Message sent. We will reply by email.">Pesan terkirim. Kami akan membalas lewat email.</p>
+          <p class="note bad" role="alert"><span data-id="Pesan gagal terkirim." data-en="The message could not be sent.">Pesan gagal terkirim.</span> <u data-id="Kirim lewat email saja" data-en="Send by email instead">Kirim lewat email saja</u></p>
+          <span class="send"><i class="spin-i"></i><span id="mSend">Kirim pesan</span></span>
+        </div>
+        <div class="st-act" data-a style="--i:3"><button class="btn" id="stOk">Kirim (berhasil)</button><button class="btn btn--bad" id="stBad">Kirim (gagal)</button><button class="btn btn--ghost" id="stReset">Reset</button></div>
+      </div>
+      <div class="st-r">
+        <div class="card sm" data-a style="--i:2"><span class="label">State form Contact: ref('idle')</span>
+          <svg viewBox="0 0 700 250" id="smSvg">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C9C3B6"/></marker></defs>
+            <path d="M150 125H245"/><path d="M415 105L500 55"/><path d="M415 145L500 195"/><path d="M590 80C640 125 640 125 590 170" stroke-dasharray="6 8" style="marker-end:none"/>
+            <text class="ed" x="198" y="112" text-anchor="middle">submit</text><text class="ed" x="470" y="62" text-anchor="middle">201</text><text class="ed" x="470" y="196" text-anchor="middle">error</text>
+            <g class="nd" data-n="idle"><rect x="10" y="95" width="140" height="60" rx="14"/><text x="80" y="133">idle</text></g>
+            <g class="nd" data-n="sending"><rect x="245" y="95" width="170" height="60" rx="14"/><text x="330" y="133">sending</text></g>
+            <g class="nd" data-n="sent"><rect x="500" y="20" width="140" height="60" rx="14"/><text x="570" y="58">sent</text></g>
+            <g class="nd bad" data-n="failed"><rect x="500" y="170" width="140" height="60" rx="14"/><text x="570" y="208">failed</text></g>
+          </svg>
+        </div>
+        <div class="readout" data-a style="--i:3"><div><small>state.value</small><b id="roSt">'idle'</b></div><div><small>lang.value</small><b id="roLang">'id'</b></div><div><small>tombol disabled</small><b id="roDis">false</b></div></div>
+        <div class="card st-list" data-a style="--i:4"><b>State lain di Raven:</b> store <code class="ccode">content</code> (reactive, dibaca semua halaman), <code class="ccode">status</code> (loading, saving, error), <code class="ccode">auth.user</code> (login admin), <code class="ccode">open</code> (menu seluler), tab admin, Mode Belajar.</div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 11 API -->
+  <section class="slide" id="api" data-title="API integration" aria-label="Integrasi API">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">06 · API integration &amp; data</div><h2 class="title" data-a style="--i:1">Supabase REST API, <em>langsung lewat fetch.</em></h2></header>
+    <div class="s-body api" data-keep-cursor>
+      <div class="api-top" data-a style="--i:2">
+        <div class="seg" id="apiSeg"><button class="is-on" data-v="0">GET konten</button><button data-v="1">POST pesan</button><button data-v="2">GET pesan</button><button data-v="3">POST login</button></div>
+        <button class="btn" id="apiGo">Kirim request</button>
+      </div>
+      <div class="pane" data-a style="--i:3"><div class="ph"><span>REQUEST</span><span class="meth" id="apiM">GET</span><b id="apiP"></b></div><pre id="apiReq"></pre></div>
+      <div class="pane" data-a style="--i:4"><div class="ph"><span>RESPONSE · contoh bentuk data</span><span class="code-pill wait" id="apiCode">menunggu</span></div><div class="lat"><i id="apiLat"></i></div><pre id="apiRes"><span class="c">// Tekan "Kirim request"</span></pre></div>
+      <div class="api-note" data-a style="--i:5">
+        <div class="card"><b>Tanpa library tambahan.</b> Klien kecil di <code class="ccode">shared/lib/supabase.js</code> memakai <code class="ccode">fetch</code> untuk Auth, database, dan Storage.</div>
+        <div class="card"><b>Row Level Security.</b> Semua orang bisa membaca konten; hanya admin yang bisa menyimpan dan membaca pesan.</div>
+        <div class="card"><b>Router menunggu data</b> paling lama 4 detik, supaya karya baru dari admin bisa dibuka langsung.</div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 12 LOADING ERROR EMPTY -->
+  <section class="slide" id="keadaan" data-title="Loading, error, empty" aria-label="Loading, error, dan empty state">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">06 · Loading, error, empty</div><h2 class="title" data-a style="--i:1">Setiap keadaan data <em>punya tampilan.</em></h2></header>
+    <div class="s-body le" data-keep-cursor>
+      <div class="le-l">
+        <div class="seg" id="leSeg" data-a style="--i:2"><button class="is-on" data-v="load">Loading</button><button data-v="err">Error</button><button data-v="empty">Empty</button><button data-v="data">Ada data</button></div>
+        <div class="card adm" data-a style="--i:3">
+          <div class="tabs"><span>Karya</span><span>Tim</span><span>About</span><span class="on">Pesan</span></div>
+          <div class="hd"><span>Pesan dari form Contact, terbaru di atas.</span><button id="leReload" disabled>Muat ulang</button></div>
+          <div class="view" id="leView">
+            <div class="v-load on" data-v="load" role="status"><i></i>Memuat pesan...</div>
+            <div class="v-err" data-v="err" role="alert">Pesan gagal dimuat. Pastikan akunmu terdaftar sebagai admin.</div>
+            <div class="v-empty" data-v="empty">Belum ada pesan masuk.</div>
+            <div class="v-data" data-v="data"><div><b>PT Contoh Sejahtera</b> · Website / company profile<small>Kami butuh website company profile untuk...</small></div><div><b>CV Contoh Abadi</b> · UI/UX design<small>Ingin mendesain ulang aplikasi pemesanan...</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="le-r">
+<pre class="code" data-a style="--i:2"><span class="c">// features/admin/components/MessagesAdmin.vue</span>
+<span class="k">async function</span> load() {
+  loading.value = <span class="k">true</span>; failed.value = <span class="k">false</span>
+  <span class="k">try</span> { messages.value = <span class="k">await</span> db.select(<span class="s">'messages'</span>, …) }
+  <span class="k">catch</span> { failed.value = <span class="k">true</span> }
+  <span class="k">finally</span> { loading.value = <span class="k">false</span> }
+}
+
+<span id="leL1">&lt;p <span class="k">v-if</span>="loading"&gt;Memuat pesan...</span>
+<span id="leL2">&lt;div <span class="k">v-else-if</span>="failed"&gt;Pesan gagal dimuat...</span>
+<span id="leL3">&lt;p <span class="k">v-else-if</span>="!messages.length"&gt;Belum ada...</span>
+<span id="leL4">&lt;ul <span class="k">v-else</span>&gt; … daftar pesan</span></pre>
+        <div class="card" data-a style="--i:3"><b>Di form Contact:</b> tombol berubah "Mengirim..." dan nonaktif, lalu sukses (<code class="ccode">role="status"</code>) atau gagal (<code class="ccode">role="alert"</code>) dengan jalur cadangan lewat email.</div>
+        <div class="card" data-a style="--i:4"><b>Tanpa Supabase:</b> web tetap jalan dengan data bawaan, admin menyimpan ke localStorage.</div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 13 TESTING -->
+  <section class="slide" id="testing" data-title="Testing" aria-label="Testing dan hasil pengujian">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Testing &amp; hasil pengujian</div><h2 class="title" data-a style="--i:1">Test case dari <em>kriteria penerimaan.</em></h2></header>
+    <div class="s-body ts">
+      <div class="tc" id="tc" data-a style="--i:2"></div>
+      <div class="ts-r" data-a style="--i:3">
+        <div class="ring2"><svg viewBox="0 0 250 250"><circle class="bg" cx="125" cy="125" r="100"/><circle class="fg" id="tsRing" cx="125" cy="125" r="100"/></svg><div><b id="tsN">0/7</b><small>pass</small></div></div>
+        <div class="card"><b>PIC testing: Raka (QA).</b> Strategi: uji fungsional manual per requirement (FR/NFR), uji responsif di 4 lebar layar, dan kuesioner kelayakan (SUS) 20 responden untuk NFR-03.</div>
+        <div class="card warnc"><b>Catatan penyaji:</b> tandai Pass/Fail sesuai hasil uji tim. Pilihan tersimpan di browser ini. Repo belum memiliki unit test otomatis.</div>
+        <div class="mini"><button id="tsClear">Kosongkan hasil</button></div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 14 SPRINT -->
+  <section class="slide" id="sprint" data-steps="4" data-title="Manajemen tugas" aria-label="Tim dan manajemen tugas">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">08 · Tim &amp; manajemen tugas</div><h2 class="title" data-a style="--i:1">Empat sprint <em>di board Jira RVN.</em></h2></header>
+    <div class="s-body sp">
+      <div class="tl" id="tl" data-a style="--i:2"><div class="fill" id="tlF"></div></div>
+      <div class="wf" data-a style="--i:3" data-keep-cursor>
+        <div class="card wf-flow">
+          <div class="wf-top"><span class="label">Alur kerja tiap tugas · klik tahapnya</span><button class="btn btn--ghost wf-next" id="wfNext">Majukan tugas →</button></div>
+          <div class="wf-steps" id="wfSteps"></div>
+          <div class="wf-body">
+            <div class="task" id="wfTask"></div>
+            <div class="wf-desc" id="wfDesc"></div>
+          </div>
+        </div>
+        <div class="card wf-r" id="spD"></div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 15 GITHUB -->
+  <section class="slide" id="github" data-title="Jejak di GitHub" aria-label="Jejak kerja di GitHub">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">08 · Version control</div><h2 class="title" data-a style="--i:1">Jejak kerja <em>di GitHub.</em></h2></header>
+    <div class="s-body gh" data-keep-cursor>
+      <div class="gh-l">
+        <div class="gh-stats" data-a style="--i:2">
+          <div class="card"><b data-count="49">0</b><span>commit</span></div>
+          <div class="card"><b data-count="10">0</b><span>pull request</span></div>
+          <div class="card"><b data-count="9">0</b><span>di-merge</span></div>
+          <div class="card"><b data-count="9">0</b><span>branch</span></div>
+        </div>
+        <div class="card gh-act" data-a style="--i:3"><div class="gh-act-h"><span class="label">Commit per hari · semua branch</span><span class="gh-tip" id="ghTip">Arahkan ke batang untuk detail</span></div><div class="gh-bars" id="ghBars"></div></div>
+      </div>
+      <div class="card gh-pr" data-a style="--i:3"><span class="label">Pull request · klik untuk detail</span><div class="gh-list" id="ghList"></div><div class="gh-d" id="ghD"></div></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 16 KONTRIBUSI -->
+  <section class="slide" id="kontribusi" data-title="Kontribusi anggota" aria-label="Ringkasan kontribusi anggota">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">08 · Ringkasan kontribusi</div><h2 class="title" data-a style="--i:1">Siapa <em>mengerjakan apa.</em></h2></header>
+    <div class="s-body ct" id="ct"></div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 16 PENUTUP -->
+  <section class="slide" id="penutup" data-steps="2" data-title="Penutup" aria-label="Penutup">
+    <header class="s-head" data-at="0"><div class="kicker">Ringkasan</div><h2 class="title">Yang kami <em>bangun dan buktikan.</em></h2></header>
+    <div class="s-body" data-at="0">
+      <div class="cl3">
+        <div class="card"><span class="n">1</span><h3>Komponen dan alur yang rapi.</h3><p>Komponen reusable di <code class="ccode">shared/</code>, folder per fitur, dan jalur Home sampai Contact yang bisa dijalankan.</p></div>
+        <div class="card"><span class="n">2</span><h3>Data nyata lewat API.</h3><p>Supabase untuk konten, pesan, login, dan gambar, dengan loading, error, dan empty state yang ditangani.</p></div>
+        <div class="card"><span class="n">3</span><h3>Proses tim yang tertelusur.</h3><p>Empat sprint di board Jira, 49 commit, dan 10 pull request yang tercatat di GitHub.</p></div>
+      </div>
+    </div>
+    <div class="end slide-dark-bg" data-at="1">
+      <div><h2>Produk yang bisa <em>dijelaskan, diuji, dan dipertanggungjawabkan.</em></h2><p>Terima kasih. Silakan bertanya.</p></div>
+      <div class="card"><h3>Tautan</h3>
+        <div class="lk"><small>Website</small><span>raven-incorporate.vercel.app</span></div>
+        <div class="lk"><small>Repository</small><span>github.com/Rizksan28/proyek-raven-kelompok-5</span></div>
+        <div class="lk"><small>Board</small><span>Jira · proyek RVN</span></div>
+        <div class="lk"><small>Demo</small><span>Home → Work → Detail → Contact → /admin</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CADANGAN ===== -->
+  <section class="slide" id="c-rubrik" data-backup data-title="Peta rubrik" aria-label="Cadangan: peta rubrik">
+    <header class="s-head"><div class="kicker">C1 · Peta rubrik</div><h2 class="title">Di mana tiap kriteria <em>dijawab.</em></h2></header>
+    <div class="s-body"><div class="card" style="padding:16px 30px"><div class="rb-t" id="rbT"></div></div></div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+  <section class="slide" id="c-rls" data-backup data-title="Keamanan data" aria-label="Cadangan: keamanan data Supabase">
+    <header class="s-head"><div class="kicker">C2 · Tanya jawab</div><h2 class="title">"Bagaimana kalau orang lain <em>mengubah data?</em>"</h2></header>
+    <div class="s-body qa">
+      <div class="card"><h3>Ditolak di sisi database.</h3><p>Semua tabel memakai Row Level Security. Setiap policy memanggil fungsi <code class="ccode">is_admin()</code> yang mengecek tabel <code class="ccode">admins</code>.</p>
+<pre class="code">create policy <span class="s">"konten diubah admin"</span>
+  on public.site_content for update
+  to authenticated
+  using (<span class="k">public.is_admin()</span>)</pre></div>
+      <div class="card"><h3>Siapa boleh apa</h3><ul><li><b>Pengunjung:</b> membaca konten, mengirim pesan</li><li><b>Admin:</b> menyimpan konten, membaca dan menghapus pesan, mengunggah gambar</li><li>Gambar dibatasi 2 MB dan tipe JPEG, PNG, WebP, GIF</li><li>Publishable key aman di frontend karena akses dibatasi policy</li></ul></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+  <section class="slide" id="c-a11y" data-backup data-title="Aksesibilitas" aria-label="Cadangan: aksesibilitas dan responsif">
+    <header class="s-head"><div class="kicker">C3 · Tanya jawab</div><h2 class="title">"Apakah bisa dipakai <em>semua orang?</em>"</h2></header>
+    <div class="s-body qa">
+      <div class="card"><h3>Aksesibilitas</h3><ul><li>Skip link "Lewati ke konten" di App.vue</li><li>Outline fokus global, roda karya bisa digerakkan dengan panah</li><li><code class="ccode">alt</code> di semua gambar, label di semua field</li><li><code class="ccode">aria-expanded</code> di menu, <code class="ccode">role="tab"</code> di admin</li><li>Teks utama lolos kontras WCAG AA (4.5:1)</li></ul></div>
+      <div class="card"><h3>Responsif dan gerak</h3><ul><li>Tanpa scroll horizontal di 375, 768, 1024, 1280 px</li><li>Menu lengkap mulai 1024 px, di bawahnya hamburger</li><li>Lenis, parallax, dan putaran roda karya mati saat <code class="ccode">prefers-reduced-motion</code></li><li>Atribut <code class="ccode">lang</code> ikut pilihan bahasa</li></ul></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+  <section class="slide" id="c-lib" data-backup data-title="Kenapa tanpa supabase-js?" aria-label="Cadangan: kenapa tanpa library">
+    <header class="s-head"><div class="kicker">C4 · Tanya jawab</div><h2 class="title">"Kenapa tidak pakai <em>supabase-js?</em>"</h2></header>
+    <div class="s-body qa">
+      <div class="card"><h3>Yang dibutuhkan hanya sedikit.</h3><p>Raven hanya memakai login, select, insert, upsert, delete, dan upload. Semuanya cukup dengan <code class="ccode">fetch</code> ke REST API Supabase.</p><p>Hasilnya: tidak ada dependensi tambahan, dan alur request-response terlihat jelas saat menjelaskan integrasi API.</p></div>
+      <div class="card"><h3>Yang tetap ditangani</h3><ul><li>Header <code class="ccode">apikey</code> dan token Bearer untuk admin</li><li>Refresh sesi otomatis 60 detik sebelum kedaluwarsa</li><li>Status 401 menghapus sesi dan meminta login ulang</li><li>Pesan error dari server diteruskan ke UI</li></ul></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- HUD -->
+  <nav id="hud" aria-label="Kontrol presentasi">
+    <button class="hud-btn" id="prevBtn" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div id="counter"></div><span id="dots" aria-hidden="true"></span><span id="slideName"></span>
+    <button class="hud-btn" id="nextBtn" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="hud-btn" id="ovBtn" aria-label="Ikhtisar slide"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+    <button class="hud-btn" id="fsBtn" aria-label="Layar penuh"><svg class="enter" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    <button class="hud-btn" id="helpBtn" aria-label="Pintasan keyboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg></button>
+  </nav>
+  <div id="overview" role="dialog" aria-modal="true" aria-label="Ikhtisar slide">
+    <h3>Ikhtisar slide <button id="ovClose" class="ov-x">Tutup (Esc)</button></h3>
+    <div class="ov-grid" id="ovMain"></div>
+    <h4>Cadangan untuk tanya jawab</h4>
+    <div class="ov-grid" id="ovBack"></div>
+  </div>
+  <div id="help" role="dialog" aria-modal="true" aria-label="Pintasan keyboard">
+    <div class="help-card"><h3>Pintasan keyboard</h3>
+      <div class="help-grid">
+        <span><kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd></span><span>Tahap atau slide berikutnya</span>
+        <span><kbd>←</kbd><kbd>PgUp</kbd></span><span>Kembali</span>
+        <span><kbd>Shift</kbd><kbd>→</kbd></span><span>Langsung ke slide berikutnya</span>
+        <span><kbd>B</kbd></span><span>Buka / tutup slide cadangan</span>
+        <span><kbd>O</kbd></span><span>Ikhtisar semua slide</span>
+        <span><kbd>F</kbd></span><span>Layar penuh</span>
+        <span><kbd>M</kbd></span><span>Kurangi animasi</span>
+      </div>
+      <button id="helpClose" class="btn">Tutup (Esc)</button>
+    </div>
+  </div>
+</main>
+
+<script src="js/presentation.js"></script>
+<script src="js/slides.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
