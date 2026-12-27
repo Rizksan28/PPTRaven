@@ -17,19 +17,19 @@
     { name: "Rizky", full: "Rizky Sandi Pratama", pos: "CEO", role: "IT Business Analyst", photo: "img/rizky.webp",
       focus: "Menerjemahkan kebutuhan bisnis klien menjadi requirement yang jelas dan terukur.",
       sp: ["Requirement analysis", "User story dan scope", "Pemetaan proses bisnis", "Komunikasi stakeholder"],
-      pic: "PIC UI dan prototype", work: ["Homepage", "Projects dan Project Detail", "UI, prototype, dan perbaikan", "Menjaga konsistensi UI dan konten"] },
+      pic: "PIC UI dan prototype", work: ["UI dan prototype Homepage, Projects, dan Project Detail", "Perbaikan Homepage dan Projects", "Susun ulang konten untuk audiens perusahaan (ID dan EN)", "Requirement modul admin dan uji alur CRUD admin"] },
     { name: "Evan", full: "Evan Octavianus Haryo Handoko", pos: "CTO", role: "Project Manager & Backend Developer", photo: "img/evan.webp",
       focus: "Memimpin jalannya proyek dan membangun sisi server yang andal.",
       sp: ["Project planning", "REST API", "Desain database", "Arsitektur backend"],
-      pic: "Project Manager", work: ["Arah produk dan prioritas", "GitHub Project, README, notulen", "Status update dan laporan", "Rekap SUS, menguji 5 responden"] },
+      pic: "Project Manager", work: ["Kick-off, notulen, dan pembagian tugas", "Repository, GitHub Project, dan aturan branch/PR", "Uji SUS 5 responden, rekap skor, dan laporan SUS", "Dokumentasi proyek dan persiapan presentasi"] },
     { name: "Vassell", full: "Vassell Enha Atthayya", pos: "COO", role: "Cloud Engineer & UI/UX Designer", photo: "img/vassell.webp",
       focus: "Merancang pengalaman pengguna dan memastikan produk berjalan stabil di cloud.",
       sp: ["UI/UX design", "Prototyping", "Deployment cloud", "CI/CD"],
-      pic: "PIC UI dan prototype", work: ["Team dan Member Profile", "UI, prototype, dan perbaikan", "Integrasi dan pemeriksaan pull request"] },
+      pic: "PIC UI dan prototype", work: ["UI dan prototype Team, Member Profile, dan Achievements", "Rancang ulang UI tema terang: token warna, tipografi, komponen dasar", "Modul admin: store konten, halaman Karya, Tim, dan About", "Mode Belajar dan deploy produksi ke Vercel"] },
     { name: "Raka", full: "Raka Rahmatullah Firdaus", pos: "CFO", role: "Quality Assurance & Front-end Developer", photo: "img/raka.webp",
       focus: "Mengubah desain menjadi antarmuka yang rapi dan memastikan semuanya teruji.",
       sp: ["Implementasi front-end", "Quality assurance", "Uji usability (SUS)", "Anggaran proyek"],
-      pic: "PIC UI dan prototype", work: ["About Us", "UI, prototype, dan perbaikan", "Testing: menyusun dan menjalankan test case", "Quality assurance sebelum rilis"] }
+      pic: "PIC UI dan prototype", work: ["UI dan prototype About Us", "Migrasi ke Vue 3, Vite, dan Tailwind v4, plus roda karya di Home", "Testing: uji SUS 5 responden, aksesibilitas, dan lintas perangkat", "Perbaikan Achievements dan About, link LinkedIn di Team"] }
   ];
 
   /* ---------- 01 cover ---------- */
@@ -76,14 +76,14 @@
   $("#tok").innerHTML = tokens.map((t, i) => `<button data-i="${i}"><i style="background:${t[1]}"></i><span><b>${t[0]}</b><small>${t[1]}</small></span></button>`).join("");
   const tokNote = (i) => { $$("#tok button").forEach((b, k) => b.classList.toggle("is-on", k === i)); $("#tokNote").innerHTML = `<b>${tokens[i][0]}:</b> ${tokens[i][2]}`; };
   $$("#tok button").forEach(b => b.addEventListener("click", () => tokNote(+b.dataset.i)));
-  /* keempat screenshot sudah ada di HTML; di sini hanya ditampilkan atau disembunyikan */
-  const shotPath = { home: "/", services: "/services", team: "/team", cover: "/work/raven-website" };
-  const showShot = (v) => {
-    $$("#shots img").forEach(img => img.classList.toggle("on", img.dataset.v === v));
-    $("#shotUrl").textContent = "raven-incorporate.vercel.app" + shotPath[v];
-  };
-  const setShot = Deck.seg($("#shotSeg"), showShot);
-  Deck.on("desain", { enter() { tokNote(2); setShot("home"); showShot("home"); } });
+  /* collage 7 layar: semua tampil sekaligus (aman untuk PDF); klik layar untuk memperbesar saat presentasi langsung */
+  const closeZoom = () => { const z = $("#collage figure.zoom"); if (!z) return false; z.classList.remove("zoom"); return true; };
+  $$("#collage figure").forEach(f => {
+    const toggle = () => { const on = f.classList.contains("zoom"); closeZoom(); if (!on) f.classList.add("zoom"); };
+    f.addEventListener("click", toggle);
+    f.addEventListener("keydown", (e) => { if (e.key === "Enter") { toggle(); e.preventDefault(); e.stopPropagation(); } });
+  });
+  Deck.on("desain", { enter() { tokNote(2); closeZoom(); }, leave() { closeZoom(); }, escape() { return closeZoom(); } });
 
   /* ---------- 06 heuristics ---------- */
   const heur = [
@@ -107,6 +107,28 @@
   let hxI = 0;
   Deck.on("heuristik", { enter() { hxI = 0; showHeur(0); },
     key(e) { if (e.key === "ArrowDown") { hxI = (hxI + 1) % heur.length; showHeur(hxI); return true; } if (e.key === "ArrowUp") { hxI = (hxI + heur.length - 1) % heur.length; showHeur(hxI); return true; } } });
+
+  /* ---------- 07 teknologi (versi dari raven-web/package.json; peran dari kode di repo) ---------- */
+  const tech = [
+    ["UI", "Vue 3", "^3.5.47", "Komponen dan state", "Semua halaman dan komponen ditulis dengan Vue 3 (script setup). Komponen kecil dipakai ulang lewat props dan slot, dan satu store reactive dibaca semua halaman.", ["shared/ui/BaseButton.vue", "shared/composables/useContent.js"], "Reusable component, props, slot, state management"],
+    ["Rute", "Vue Router", "^5.6.1", "Navigasi antarhalaman", "Satu baris per halaman, dimuat lazy lewat import(). Guard memastikan slug karya valid dan menunggu data termuat sebelum halaman pertama tampil.", ["router/index.js"], "User flow, route guard, lazy loading"],
+    ["Build", "Vite", "^8.4.1", "Dev server dan build", "Menjalankan dev server dan membuat hasil build. Alias @ menunjuk ke src, jadi impor komponen tetap pendek.", ["vite.config.js"], "Struktur proyek terorganisasi"],
+    ["Gaya", "Tailwind CSS", "^4.3.5", "Styling dan design tokens", "Warna, font, dan scrollbar didefinisikan sekali sebagai token (paper, ink, brand, navy), lalu dipakai di semua halaman.", ["styles/main.css"], "Konsistensi visual, design tokens"],
+    ["Data", "Supabase", "REST API", "Konten, login, pesan, gambar", "Auth, tabel Postgres (site_content, messages, admins), dan Storage dipanggil lewat fetch. Row Level Security membatasi siapa yang boleh menulis.", ["shared/lib/supabase.js", "supabase/schema.sql"], "API integration, loading, error, empty"],
+    ["Host", "Vercel", "produksi", "Hosting dan deploy", "Situs live di raven-incorporate.vercel.app. Deploy dari folder raven-web dengan satu perintah, dan SPA rewrite mengarahkan semua URL ke aplikasi.", ["vercel.json"], "Website dapat diakses di browser modern"],
+    ["Gerak", "Lenis", "^1.3.30", "Smooth scroll", "Scroll halus di seluruh situs, dimatikan otomatis saat pengguna memilih prefers-reduced-motion.", ["shared/composables/useLenis.js"], "Aksesibilitas dan kontrol pengguna"]
+  ];
+  $("#tkFlow").innerHTML = ["Pengunjung|browser", "Vue 3 SPA|di Vercel", "Supabase|Auth, database, Storage"].map((x, i) => { const [a, b] = x.split("|"); return `${i ? '<span class="ar2" aria-hidden="true">→</span>' : ""}<div class="hw"><b>${a}</b><span>${b}</span></div>`; }).join("");
+  $("#tkList").innerHTML = tech.map((t, i) => `<button data-i="${i}" aria-pressed="false"><span class="id">${t[0]}</span><span class="v">${t[1]} · ${t[3]}</span></button>`).join("");
+  let tkSel = 0;
+  function showTk() {
+    $$("#tkList button").forEach((b, k) => { const on = k === tkSel; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    const t = tech[tkSel];
+    $("#tkDet").innerHTML = `<div class="dh"><span class="id">${t[0]}</span><span class="pill-s ok">${t[2]}</span></div><h3>${t[1]}</h3><p class="meta">${t[3]}</p>
+      <dl><div><dt>Peran di Raven</dt><dd>${esc(t[4])}</dd></div><div><dt>Bukti di kode</dt><dd class="files">${t[5].map(f => `<code class="ccode">${f}</code>`).join(" ")}</dd></div><div><dt>Materi UI Lanjut</dt><dd>${esc(t[6])}</dd></div></dl>`;
+  }
+  $$("#tkList button").forEach(b => b.addEventListener("click", () => { tkSel = +b.dataset.i; showTk(); }));
+  Deck.on("teknologi", { enter() { tkSel = 0; showTk(); }, key(e) { if (e.key === "ArrowDown") { tkSel = (tkSel + 1) % tech.length; showTk(); return true; } if (e.key === "ArrowUp") { tkSel = (tkSel + tech.length - 1) % tech.length; showTk(); return true; } } });
 
   /* ---------- 07 architecture tree ---------- */
   const tree = [
@@ -226,6 +248,37 @@
   $("#leReload").addEventListener("click", () => { leSet("load"); paintLe("load"); });
   Deck.on("keadaan", { enter() { leSet("load"); paintLe("load"); } });
 
+  /* ---------- 13a strategi pengujian (dihitung dari js/testdata.js) ---------- */
+  (() => {
+    const T0 = window.TESTS || [];
+    const nMod = new Set(T0.map(t => t.mod)).size;
+    const pri = ["Tinggi", "Sedang", "Rendah"].map(p => [p, T0.filter(t => t.pri === p).length]);
+    const how = { selenium: T0.filter(t => t.how === "selenium").length, mock: T0.filter(t => t.how === "mock").length, prod: T0.filter(t => t.how === "prod").length, backend: T0.filter(t => t.how === "backend").length };
+    $("#sgCards").innerHTML = `
+      <div class="card sgc"><span class="label">Pendekatan</span><h3>Fungsional, per variabel</h3><p>Tiap variabel dibagi menjadi kelas <b>valid (V)</b> dan <b>tidak valid (I)</b>, lalu satu test case dibuat untuk tiap kelas.</p></div>
+      <div class="card sgc"><span class="label">Cakupan</span><div class="big">${T0.length}</div><p>test case di ${nMod} modul: Contact, Admin (login, karya, anggota, unggah gambar, import JSON), Rute, dan Bahasa.</p></div>
+      <div class="card sgc"><span class="label">Prioritas</span><div class="pbar">${pri.map(([p, n]) => `<div><b>${n}</b><span>${p}</span></div>`).join("")}</div><p>Prioritas Tinggi diberikan pada alur yang paling berisiko jika gagal.</p></div>
+      <div class="card sgc"><span class="label">Cara menjalankan</span><ul><li><b>${how.selenium}</b> Selenium di localhost</li><li><b>${how.mock}</b> Selenium dengan mock Supabase</li><li><b>${how.prod}</b> langsung di production</li><li><b>${how.backend}</b> menunggu backend nyata</li></ul></div>
+      <div class="card sgc sgw"><span class="label">Batasan yang jelas</span><p>Ini pengujian fungsi pada tingkat antarmuka, bukan unit test per fungsi. Test case yang memakai mock hanya membuktikan perilaku frontend, bukan backend.</p></div>`;
+    const groups = [
+      ["Email (Contact)", ["CON-01", "CON-04", "CON-05", "CON-06"]],
+      ["Slug (form karya)", ["ADK-06", "ADK-03", "ADK-04", "ADK-05"]],
+      ["Live URL (form karya)", ["ADK-09", "ADK-10", "ADK-11"]],
+      ["Gambar (unggah)", ["IMG-01", "IMG-02", "IMG-03"]]
+    ];
+    $("#sgSeg").innerHTML = groups.map((g, i) => `<button data-i="${i}"${i ? "" : ' class="is-on"'}>${g[0]}</button>`).join("");
+    const stk = { "Lulus": "ok", "Gagal": "bad", "Belum diuji": "wait" };
+    let gi = 0;
+    function showSg() {
+      $$("#sgSeg button").forEach((b, k) => { b.classList.toggle("is-on", k === gi); b.setAttribute("aria-pressed", k === gi); });
+      const rows = groups[gi][1].map(id => T0.find(t => t.id === id)).filter(Boolean);
+      $("#sgTbl").innerHTML = `<div class="sgr hd"><span>Kelas</span><span>Data uji</span><span>Hasil diharapkan</span><span>Status</span></div>` +
+        rows.map(t => `<div class="sgr"><span class="k ${t.kls[0] === "V" ? "v" : "i"}">${t.kls}</span><span>${esc(t.var)}</span><span class="e">${esc(t.exp)}</span><span><i class="pill-s ${stk[t.st]}">${t.st}</i></span></div>`).join("");
+    }
+    $$("#sgSeg button").forEach(b => b.addEventListener("click", () => { gi = +b.dataset.i; showSg(); }));
+    Deck.on("strategi", { enter() { gi = 0; showSg(); } });
+  })();
+
   /* ---------- 13 hasil pengujian (data: js/testdata.js, dari Test_case_Raven_hasil_lengkap.xlsx) ---------- */
   const T = window.TESTS || [];
   const stKey = { "Lulus": "ok", "Gagal": "bad", "Belum diuji": "wait" };
@@ -300,6 +353,37 @@
   $$("#tfList button").forEach(b => b.addEventListener("click", () => { tfSel = b.dataset.id; showTf(); }));
   Deck.on("temuan", { enter() { tfSel = open[0] && open[0].id; showTf(); } });
 
+  /* ---------- 16b uji perangkat, aksesibilitas, SUS (sumber: komentar dan status di Jira RVN-71..77, 84, 97, 100, 109) ---------- */
+  const uxTabs = [
+    ["Lintas perangkat", "Diuji di production pada 375, 768, 1024, dan 1280 px (Jira RVN-97, 9 Des 2026).", [
+      ["375 px", "ok", "Lolos", "Semua halaman tanpa scroll horizontal."],
+      ["768 px", "wait", "Temuan, diperbaiki", "Menu navbar lengkap tidak muat sehingga tombol Start a Project keluar layar di semua halaman. Perbaikan: menu lengkap muncul mulai 1024 px, di bawahnya memakai menu hamburger."],
+      ["1024 px", "ok", "Lolos", "Semua halaman tanpa scroll horizontal."],
+      ["1280 px", "ok", "Lolos", "Semua halaman tanpa scroll horizontal."]
+    ]],
+    ["Aksesibilitas", "Diuji di 8 halaman dengan keyboard saja, pembaca struktur halaman, dan pengecekan kontras (Jira RVN-109, 9 Des 2026).", [
+      ["Struktur", "ok", "Lolos", "Semua gambar punya alt, semua tombol dan link punya nama, field form berlabel, satu h1 per halaman dengan urutan heading benar, dan atribut lang."],
+      ["Fokus keyboard", "ok", "Lolos", "Outline fokus global terlihat di semua halaman."],
+      ["Kontras", "wait", "Temuan, diperbaiki", "Teks utama lolos WCAG AA. Teks sky di atas biru brand hanya 3.8:1 (gagal untuk teks kecil), diganti putih 80% (6.2:1)."],
+      ["Perbaikan lain", "ok", "Dikerjakan", "Skip link \"Lewati ke konten\", outline fokus putih di CTA biru, Lenis mati saat prefers-reduced-motion, serta nama aksesibel untuk field dua bahasa dan URL gambar di admin."]
+    ]],
+    ["Kuesioner SUS", "Status tugas di board Jira RVN per 27 Des 2026. Skor rata-rata dan temuan per halaman dirangkum di RVN-76 dan laporan RVN-84.", [
+      ["Responden", "ok", "Selesai", "20 responden: Evan, Rizky, Vassell, dan Raka masing-masing 5 (RVN-72 sampai RVN-75)."],
+      ["Instrumen", "ok", "Selesai", "Persiapan instrumen dan koordinasi uji SUS (RVN-71)."],
+      ["Rekap dan evaluasi", "ok", "Selesai", "Rekap skor SUS, asistensi, dan evaluasi hasil; daftar perbaikan per PIC disepakati (RVN-76, RVN-77, RVN-78)."],
+      ["Laporan", "ok", "Selesai", "Laporan hasil SUS dan perbaikan (RVN-84), serta rekap dan analisis kuesioner kelayakan fitur web versi agency (RVN-100)."]
+    ]]
+  ];
+  $("#uxSeg").innerHTML = uxTabs.map((t, i) => `<button data-i="${i}"${i ? "" : ' class="is-on"'}>${t[0]}</button>`).join("");
+  let uxI = 0;
+  function showUx() {
+    $$("#uxSeg button").forEach((b, k) => { b.classList.toggle("is-on", k === uxI); b.setAttribute("aria-pressed", k === uxI); });
+    const t = uxTabs[uxI];
+    $("#uxBody").innerHTML = `<p class="ux-intro">${esc(t[1])}</p>` + t[2].map(r => `<div class="uxr"><b>${esc(r[0])}</b><span class="pill-s ${r[1]}">${esc(r[2])}</span><span class="t">${esc(r[3])}</span></div>`).join("");
+  }
+  $$("#uxSeg button").forEach(b => b.addEventListener("click", () => { uxI = +b.dataset.i; showUx(); }));
+  Deck.on("uji-lain", { enter() { uxI = 0; showUx(); }, key(e) { if (e.key === "ArrowDown") { uxI = (uxI + 1) % uxTabs.length; showUx(); return true; } if (e.key === "ArrowUp") { uxI = (uxI + uxTabs.length - 1) % uxTabs.length; showUx(); return true; } } });
+
   /* ---------- 14 sprint ---------- */
   const sprints = [
     ["Sprint 1 · 5–12 Nov", "Desain UI seluruh halaman selesai dan tervalidasi.", "M1: struktur utama dan alur halaman tervalidasi"],
@@ -327,10 +411,10 @@
 
   /* alur kerja: satu contoh tugas bergerak dari Issue sampai Done */
   const wf = [
-    ["Issue", "Todo", "Catat pekerjaan sebagai issue.", "Isi assignee, priority, size, story points, dan iteration supaya jelas siapa mengerjakan apa dan kapan."],
-    ["Branch", "In Progress", "Kerjakan di branch sendiri.", "Satu branch per fitur. Raka mengerjakan halaman About di branch <code class=\"ccode\">Fitur-About</code> (commit 17 Nov), tanpa menyentuh <code class=\"ccode\">main</code>."],
-    ["Pull Request", "In Review", "Buka pull request.", "PR #8 \"Membuat Fitur About\" dibuka ke <code class=\"ccode\">main</code>: apa yang berubah dan cara memeriksanya."],
-    ["Review & merge", "Done", "Anggota lain review, lalu merge.", "PR #8 di-merge Evan pada 18 Nov. Membuka PR belum berarti selesai; Done berarti hasil sudah diperiksa."]
+    ["Issue", "Todo", "Catat pekerjaan sebagai issue.", "Isi assignee, priority, size, story points, dan iteration di Jira supaya jelas siapa mengerjakan apa dan kapan."],
+    ["Branch", "In Progress", "Kerjakan di branch sendiri.", "Satu branch per issue, bukan langsung di <code class=\"ccode\">main</code>. Status issue berpindah ke In Progress."],
+    ["Pull Request", "In Review", "Buka pull request.", "Tulis apa yang berubah, issue terkait, dan cara memeriksanya. Status issue berpindah ke In Review."],
+    ["Review & merge", "Done", "Anggota lain review, lalu merge.", "Membuka pull request belum berarti selesai. Done berarti hasilnya sudah diperiksa."]
   ];
   let wfI = 0;
   $("#wfSteps").innerHTML = wf.map((w, i) => `${i ? '<span class="ar2" aria-hidden="true">→</span>' : ""}<button data-i="${i}"><b>${w[0].replace("&", "&amp;")}</b><small>${w[1]}</small></button>`).join("");
@@ -338,9 +422,9 @@
     $$("#wfSteps button").forEach((b, k) => { b.classList.toggle("is-on", k === wfI); b.classList.toggle("is-done", k < wfI); b.setAttribute("aria-pressed", k === wfI); });
     const w = wf[wfI];
     $("#wfTask").dataset.s = wfI;
-    $("#wfTask").innerHTML = `<div class="tk-h"><span class="tk-id">Contoh nyata · PR #8</span><span class="tk-st">${w[1]}</span></div>
-      <b>Membuat Fitur About</b>
-      <div class="tk-f"><span>Assignee</span><em>Raka</em><span>Branch</span><em>${wfI ? "Fitur-About" : "–"}</em><span>PR</span><em>${wfI >= 2 ? "#8 → main" : "–"}</em><span>Merge</span><em>${wfI === 3 ? "Evan · 18 Nov" : "–"}</em></div>
+    $("#wfTask").innerHTML = `<div class="tk-h"><span class="tk-id">Contoh dari board · RVN-81</span><span class="tk-st">${w[1]}</span></div>
+      <b>Perbaikan Achievements dan About</b>
+      <div class="tk-f"><span>Assignee</span><em>Raka</em><span>Prioritas</span><em>High</em><span>Story point</span><em>3</em><span>Jenis</span><em>TK</em></div>
       <div class="tk-bar">${wf.map((_, k) => `<i class="${k <= wfI ? "on" : ""}"></i>`).join("")}</div>`;
     $("#wfDesc").innerHTML = `<span class="label">Tahap ${wfI + 1} dari 4</span><h4>${w[2]}</h4><p>${w[3]}</p>`;
     $("#wfNext").textContent = wfI === 3 ? "Ulangi dari awal ↺" : "Majukan tugas →";
@@ -351,60 +435,57 @@
   Deck.on("sprint", { enter() { wfI = 0; paintWf(); } });
   addEventListener("resize", () => { if (Deck.slide("sprint").classList.contains("is-active")) spEnter(Deck.step); });
 
-  /* ---------- 15 GitHub (data repo per 27 Des 2026) ---------- */
-  const commitsPerDay = { "2026-11-06": 1, "2026-11-14": 3, "2026-11-15": 4, "2026-11-16": 10, "2026-11-17": 1, "2026-11-18": 1, "2026-11-28": 2, "2026-12-03": 13, "2026-12-04": 7, "2026-12-08": 4, "2026-12-09": 3, "2026-12-27": 1 };
-  const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-  const days = [];
-  for (let d = new Date(Date.UTC(2026, 10, 6)); d <= new Date(Date.UTC(2026, 11, 27)); d.setUTCDate(d.getUTCDate() + 1)) {
-    const k = d.toISOString().slice(0, 10); days.push([k, commitsPerDay[k] || 0, `${d.getUTCDate()} ${bulan[d.getUTCMonth()]}`]);
+  /* ---------- 15b board Jira RVN (data: js/jiradata.js, dibaca langsung dari Jira, 27 Des 2026) ---------- */
+  const J = window.JIRA || [];
+  const jKey = { "Done": "ok", "In Review": "wait", "To Do": "todo" };
+  const jCount = (l, s) => l.filter(x => x.st === s).length;
+  const jDone = jCount(J, "Done");
+  const C3 = 2 * Math.PI * 100; $("#jbRing").style.strokeDasharray = C3;
+  $("#jbRing").style.strokeDashoffset = C3 * (1 - jDone / J.length);
+  $("#jbPct").textContent = `${Math.round(jDone / J.length * 100)}%`;
+  $("#jbDone").textContent = jDone; $("#jbRev").textContent = jCount(J, "In Review"); $("#jbTodo").textContent = jCount(J, "To Do");
+  $("#jira .title").innerHTML = `${J.length} issue, <em>${jDone} selesai.</em>`;
+  const pics = ["Evan", "Rizky", "Vassell", "Raka"];
+  $("#jbMods").innerHTML = [["", "Semua PIC", J], ...pics.map(p => [p, p, J.filter(x => x.who === p)])].map(([v, n, l]) =>
+    `<button data-m="${v}" aria-pressed="false"><span class="mn">${n}</span><span class="mb"><i class="ok" style="flex:${jCount(l, "Done")}"></i><i class="wait" style="flex:${jCount(l, "In Review")}"></i><i class="todo" style="flex:${jCount(l, "To Do")}"></i></span><span class="mc">${jCount(l, "Done")}/${l.length}</span></button>`).join("");
+  $("#jbPri").innerHTML = ["High", "Medium", "Low"].map(p => `<div class="hw"><b>${J.filter(x => x.pri === p).length}</b><span>prioritas ${p}</span></div>`).join("");
+  let jbM = "", jbF = "", jbSel = null;
+  $("#jbF").innerHTML = [["", "Semua"], ["Done", "Done"], ["In Review", "Review"], ["To Do", "To Do"]].map(f => `<button data-f="${f[0]}" aria-pressed="false">${f[1]}</button>`).join("");
+  function paintJb() {
+    $$("#jbMods button").forEach(b => { const on = b.dataset.m === jbM; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    $$("#jbF button").forEach(b => { const on = b.dataset.f === jbF; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    const list = J.filter(x => (!jbM || x.who === jbM) && (!jbF || x.st === jbF));
+    $("#jbLt").textContent = `${jbM || "Semua PIC"} · ${list.length} issue`;
+    $("#jbRows").innerHTML = list.length ? list.map(x => `<button class="trow" data-k="${x.k}" aria-pressed="false"><span class="d ${jKey[x.st]}"></span><span class="id">${x.k}</span><span class="v">${esc(x.s)}</span></button>`).join("") : `<p class="rs-none">Tidak ada issue dengan filter ini.</p>`;
+    $$("#jbRows .trow").forEach(r => r.addEventListener("click", () => { jbSel = r.dataset.k; showJb(); }));
+    if (!list.some(x => x.k === jbSel)) jbSel = list.length ? list[0].k : null;
+    showJb();
   }
-  const maxC = Math.max(...days.map(d => d[1]));
-  $("#ghBars").innerHTML = days.map(d => `<div class="gb${d[1] ? "" : " z"}" data-t="${d[2]}: ${d[1]} commit"><i style="height:${d[1] ? Math.max(6, d[1] / maxC * 100) : 2}%"></i>${["6 Nov", "16 Nov", "28 Nov", "3 Des", "9 Des", "27 Des"].includes(d[2]) ? `<small>${d[2]}</small>` : ""}</div>`).join("");
-  $$("#ghBars .gb").forEach(b => {
-    b.addEventListener("mouseenter", () => { $("#ghTip").textContent = b.dataset.t; b.classList.add("is-on"); });
-    b.addEventListener("mouseleave", () => { $("#ghTip").textContent = "Arahkan ke batang untuk detail"; b.classList.remove("is-on"); });
-  });
-  const prs = [
-    [10, "menambahkan link LinkedIn Raka", "Raka", "Menambahkan-Linkin", "8 Des", "Vassell"],
-    [9, "redesign agency site, wordmark logo, Plus Jakarta Sans", "Vassell", "feat/raven-agency", "3 Des", "Vassell"],
-    [8, "Membuat Fitur About", "Raka", "Fitur-About", "18 Nov", "Evan"],
-    [7, "Docs/readme raven", "Vassell", "docs/readme-raven", "16 Nov", "Evan"],
-    [6, "docs: cache-bust gambar README", "Vassell", "docs/readme-cachebust", "16 Nov", "Vassell"],
-    [5, "Docs/readme raven", "Vassell", "docs/readme-raven", "16 Nov", "Evan"],
-    [4, "docs: README animasi Raven, logo transparan", "Vassell", "docs/readme-raven", "", ""],
-    [3, "add AMANIN photo and Achievements nav link", "Vassell", "fitur/achievements", "14 Nov", "Vassell"],
-    [2, "add Achievements page prototype (RVN-67)", "Vassell", "fitur/achievements", "14 Nov", "Vassell"],
-    [1, "Penambahan fitur dan section project", "Rizky", "Fitur-Project", "14 Nov", "Rizky"]
-  ];
-  $("#ghList").innerHTML = prs.map((p, i) => `<button data-i="${i}"><span class="n">#${p[0]}</span><span class="t">${esc(p[1])}</span><span class="s ${p[4] ? "m" : "c"}">${p[4] ? "merged" : "closed"}</span></button>`).join("");
-  function showPr(i) {
-    const p = prs[i];
-    $$("#ghList button").forEach((b, k) => b.classList.toggle("is-on", k === i));
-    $("#ghD").innerHTML = `<div><dt>Penulis</dt><dd>${p[2]}</dd></div><div><dt>Branch</dt><dd><code>${p[3]}</code> → <code>main</code></dd></div>
-      <div><dt>Status</dt><dd>${p[4] ? `Di-merge ${p[5]}, ${p[4]}${p[2] !== p[5] ? " · direview anggota lain" : ""}` : "Ditutup tanpa merge, diganti PR berikutnya"}</dd></div>`;
+  function showJb() {
+    $$("#jbRows .trow").forEach(r => { const on = r.dataset.k === jbSel; r.classList.toggle("is-on", on); r.setAttribute("aria-pressed", on); });
+    const x = J.find(y => y.k === jbSel);
+    $("#jbDet").innerHTML = x ? `<div class="dh"><span class="id">${x.k}</span><span class="pill-s ${jKey[x.st]}">${x.st}</span></div>
+      <h3>${esc(x.s)}</h3>
+      <dl><div><dt>Penanggung jawab (PIC)</dt><dd>${x.who}</dd></div><div><dt>Prioritas</dt><dd>${x.pri}</dd></div><div><dt>Jenis issue</dt><dd>${x.typ}</dd></div><div><dt>Dibuat</dt><dd>${x.c}</dd></div></dl>` : `<p class="rs-none">Pilih issue di sebelah kiri.</p>`;
   }
-  $$("#ghList button").forEach(b => b.addEventListener("click", () => showPr(+b.dataset.i)));
-  Deck.on("github", { enter() { showPr(2); setTimeout(() => Deck.count(Deck.slide("github")), 450); } });
+  $$("#jbMods button").forEach(b => b.addEventListener("click", () => { jbM = b.dataset.m; paintJb(); }));
+  $$("#jbF button").forEach(b => b.addEventListener("click", () => { jbF = b.dataset.f; paintJb(); }));
+  Deck.on("jira", { enter() { jbM = ""; jbF = ""; jbSel = null; paintJb(); } });
 
-  /* ---------- 16 contributions ---------- */
-  const ghEv = {
-    Rizky: ["@Rizksan28", "Initial commit, PR #1 Fitur-Project (section project)"],
-    Evan: ["@VanTheMischief", "README & assets, merge PR #5, #7, #8"],
-    Vassell: ["@vassellenha", "PR #2, #3, #5–#7, #9 (redesign agency), merge PR #2, #3, #6, #9, #10"],
-    Raka: ["@RakaRF", "PR #8 Fitur About, PR #10 LinkedIn"]
-  };
+  /* ---------- 17 contributions (bukti: board Jira RVN, js/jiradata.js) ---------- */
+  const jiraEv = (n) => { const l = (window.JIRA || []).filter(x => x.who === n); return l.length ? `Jira RVN: ${l.length} issue, ${l.filter(x => x.st === "Done").length} selesai` : ""; };
   $("#ct").innerHTML = team.map((m, i) => `<div class="card ctc" data-a style="--i:${i + 2}"><div class="top"><img src="${m.photo}" alt="${m.name}"><div><b>${m.name}</b><span class="r">${m.pos} · ${m.role}</span></div></div>
-    <span class="pic">${m.pic}</span><ul>${m.work.map(w => `<li>${w}</li>`).join("")}</ul><div class="ev"><b>${ghEv[m.name][0]}</b>${ghEv[m.name][1]}</div></div>`).join("");
+    <span class="pic">${m.pic}</span><ul>${m.work.map(w => `<li>${w}</li>`).join("")}</ul><div class="ev">${m.full}<br>${jiraEv(m.name)}</div></div>`).join("");
 
   /* ---------- 16 closing ---------- */
   Deck.on("penutup", { step(n) { document.body.classList.toggle("no-brand", n === 1); }, leave() { document.body.classList.remove("no-brand"); } });
 
   /* ---------- C1 rubric map ---------- */
   const rub = [
-    ["Implementasi UI dan Integrasi", "50%", "Arsitektur, BaseButton, User flow, State, API, Loading/Error/Empty (slide 7–12)"],
-    ["Testing dan Prinsip Desain Interaksi", "10%", "Heuristik (slide 6), hasil uji dan temuan (slide 13–14)"],
+    ["Implementasi UI dan Integrasi", "50%", "Teknologi, Arsitektur, BaseButton, User flow, State, API, Loading/Error/Empty (slide 7–13)"],
+    ["Testing dan Prinsip Desain Interaksi", "10%", "Heuristik (slide 6), strategi, hasil uji, temuan, dan uji perangkat (slide 14–17)"],
     ["Oral Presentation / Pitch Deck", "20%", "Struktur 8 bagian deck ini dan demo live"],
-    ["Kinerja Tim dan Manajemen Proyek", "20%", "Identitas tim, Sprint dan Jira, GitHub, Kontribusi (slide 3, 15, 16, 17)"]
+    ["Kinerja Tim dan Manajemen Proyek", "20%", "Identitas tim, Sprint, Board Jira, Kontribusi (slide 3, 18, 19, 20)"]
   ];
   $("#rbT").innerHTML = `<div class="h">Komponen penilaian</div><div class="h">Bobot</div><div class="h">Dijawab di</div>` + rub.map(r => `<div class="w">${r[0]}</div><div class="pct">${r[1]}</div><div>${r[2]}</div>`).join("");
 })();

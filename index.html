@@ -117,14 +117,25 @@
         <div class="card ds-note" id="tokNote" data-a style="--i:4"></div>
       </div>
       <div class="ds-r">
-        <div class="seg" id="shotSeg" data-a style="--i:2"><button class="is-on" data-v="home">Home</button><button data-v="services">Services</button><button data-v="team">Team</button><button data-v="cover">Karya</button></div>
-        <div class="browser" data-a style="--i:3"><div class="bar"><i></i><i></i><i></i><span id="shotUrl">raven-incorporate.vercel.app/</span></div>
-          <div class="shots" id="shots">
-            <img class="on" data-v="home" src="img/raven-home.png" alt="Halaman Home Raven">
-            <img data-v="services" src="img/raven-services.png" alt="Halaman Services Raven">
-            <img data-v="team" src="img/raven-team.png" alt="Halaman Team Raven">
-            <img data-v="cover" src="img/raven-work.png" alt="Detail karya Raven Website">
-          </div></div>
+        <div class="collage" id="collage" data-a style="--i:2">
+        <figure data-v="home" tabindex="0" role="button" aria-label="Perbesar layar Home"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-home.png" alt="Layar Home Raven"><figcaption><b>Home</b><span>/</span></figcaption></figure>
+        <figure data-v="work" tabindex="0" role="button" aria-label="Perbesar layar Work"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-worklist.png" alt="Layar Work Raven"><figcaption><b>Work</b><span>/work</span></figcaption></figure>
+        <figure data-v="detail" tabindex="0" role="button" aria-label="Perbesar layar Detail karya"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-detail.png" alt="Layar Detail karya Raven"><figcaption><b>Detail karya</b><span>/work/pharvia</span></figcaption></figure>
+        <figure data-v="services" tabindex="0" role="button" aria-label="Perbesar layar Services"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-services.png" alt="Layar Services Raven"><figcaption><b>Services</b><span>/services</span></figcaption></figure>
+        <figure data-v="team" tabindex="0" role="button" aria-label="Perbesar layar Team"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-team.png" alt="Layar Team Raven"><figcaption><b>Team</b><span>/team</span></figcaption></figure>
+        <figure data-v="about" tabindex="0" role="button" aria-label="Perbesar layar About"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-about.png" alt="Layar About Raven"><figcaption><b>About</b><span>/about</span></figcaption></figure>
+        <figure data-v="contact" tabindex="0" role="button" aria-label="Perbesar layar Contact"><div class="bar"><i></i><i></i><i></i></div><img src="img/raven-contact.png" alt="Layar Contact Raven"><figcaption><b>Contact</b><span>/contact</span></figcaption></figure>
+          <div class="collage-note"><b>7 layar utama</b><span>Situs live, raven-incorporate.vercel.app</span><small class="live-only">Klik layar untuk memperbesar</small></div>
+        </div>
+        <div class="card ds-points" data-a style="--i:3">
+          <h3>Yang konsisten di semua layar</h3>
+          <ul>
+            <li>Navbar dan tombol <b>Start a Project</b> sama di setiap halaman.</li>
+            <li>Satu font dan satu aksen biru di atas latar paper.</li>
+            <li>Judul besar dengan kata kunci berwarna brand dan label kecil di atasnya.</li>
+            <li>Dua bahasa (ID/EN) dan Mode Belajar tersedia dari navbar.</li>
+          </ul>
+        </div>
       </div>
     </div>
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
@@ -136,6 +147,19 @@
     <div class="s-body hx">
       <div class="hx-g" id="hxG" data-a style="--i:2"></div>
       <div class="hx-d card" id="hxD" data-a style="--i:3"></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 06b TEKNOLOGI -->
+  <section class="slide" id="teknologi" data-title="Teknologi" aria-label="Teknologi yang dipakai">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">04 · Teknologi</div><h2 class="title" data-a style="--i:1">Teknologi yang dipakai <em>dan perannya.</em></h2></header>
+    <div class="s-body tk" data-keep-cursor>
+      <div class="tk-l" data-a style="--i:2">
+        <div class="tk-flow" id="tkFlow"></div>
+        <div id="tkList"></div>
+      </div>
+      <div class="card tf-det" data-a style="--i:3" id="tkDet"></div>
     </div>
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
   </section>
@@ -287,9 +311,19 @@
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
   </section>
 
+  <!-- 13a STRATEGI PENGUJIAN -->
+  <section class="slide" id="strategi" data-title="Strategi pengujian" aria-label="Strategi pengujian">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Strategi pengujian</div><h2 class="title" data-a style="--i:1">Cara kami <em>menguji.</em></h2></header>
+    <div class="s-body sg" data-keep-cursor>
+      <div class="sg-l" id="sgCards" data-a style="--i:2"></div>
+      <div class="card sg-r" data-a style="--i:3"><span class="label">Contoh partisi kelas · klik variabelnya</span><div class="seg" id="sgSeg"></div><div id="sgTbl"></div></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
   <!-- 13 TESTING -->
   <section class="slide" id="testing" data-title="Testing" aria-label="Testing dan hasil pengujian">
-    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Testing &amp; hasil pengujian</div><h2 class="title" data-a style="--i:1">45 test case, <em>44 lulus.</em></h2></header>
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Testing &amp; hasil pengujian</div><h2 class="title" data-a style="--i:1">45 test case, <em>41 lulus.</em></h2></header>
     <div class="s-body rs" data-keep-cursor>
       <div class="rs-l" data-a style="--i:2">
         <div class="card rs-sum">
@@ -306,7 +340,7 @@
 
   <!-- 13b TEMUAN -->
   <section class="slide" id="temuan" data-title="Temuan dan tindak lanjut" aria-label="Temuan pengujian dan tindak lanjut">
-    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Temuan &amp; tindak lanjut</div><h2 class="title" data-a style="--i:1">1 hal yang <em>belum diuji.</em></h2></header>
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Temuan &amp; tindak lanjut</div><h2 class="title" data-a style="--i:1">4 hal yang <em>belum diuji.</em></h2></header>
     <div class="s-body tf" data-keep-cursor>
       <div class="tf-l" data-a style="--i:2">
         <div class="tf-how" id="tfHow"></div>
@@ -314,6 +348,16 @@
         <div class="card tf-rev" id="tfRev"></div>
       </div>
       <div class="card tf-det" data-a style="--i:3" id="tfDet"></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 13c UJI PERANGKAT, AKSESIBILITAS, SUS -->
+  <section class="slide" id="uji-lain" data-title="Uji perangkat dan aksesibilitas" aria-label="Uji lintas perangkat, aksesibilitas, dan kuesioner SUS">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Perangkat, aksesibilitas, SUS</div><h2 class="title" data-a style="--i:1">Responsif, aksesibel, <em>dan diuji pengguna.</em></h2></header>
+    <div class="s-body ux" data-keep-cursor>
+      <div class="seg" id="uxSeg" data-a style="--i:2"></div>
+      <div class="card ux-card" id="uxBody" data-a style="--i:3"></div>
     </div>
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
   </section>
@@ -338,20 +382,20 @@
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
   </section>
 
-  <!-- 15 GITHUB -->
-  <section class="slide" id="github" data-title="Jejak di GitHub" aria-label="Jejak kerja di GitHub">
-    <header class="s-head"><div class="kicker" data-a style="--i:0">08 · Version control</div><h2 class="title" data-a style="--i:1">Jejak kerja <em>di GitHub.</em></h2></header>
-    <div class="s-body gh" data-keep-cursor>
-      <div class="gh-l">
-        <div class="gh-stats" data-a style="--i:2">
-          <div class="card"><b data-count="50">0</b><span>commit</span></div>
-          <div class="card"><b data-count="10">0</b><span>pull request</span></div>
-          <div class="card"><b data-count="9">0</b><span>di-merge</span></div>
-          <div class="card"><b data-count="9">0</b><span>branch</span></div>
+  <!-- 15b JIRA -->
+  <section class="slide" id="jira" data-title="Board Jira RVN" aria-label="Board Jira RVN">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">08 · Board Jira RVN</div><h2 class="title" data-a style="--i:1">114 issue, <em>111 selesai.</em></h2></header>
+    <div class="s-body rs" data-keep-cursor>
+      <div class="rs-l" data-a style="--i:2">
+        <div class="card rs-sum">
+          <div class="ring2"><svg viewBox="0 0 250 250"><circle class="bg" cx="125" cy="125" r="100"/><circle class="fg" id="jbRing" cx="125" cy="125" r="100"/></svg><div><b id="jbPct">0%</b><small>selesai</small></div></div>
+          <dl class="rs-cnt"><div class="ok"><dt>Done</dt><dd id="jbDone">0</dd></div><div class="wait"><dt>In Review</dt><dd id="jbRev">0</dd></div><div class="todo"><dt>To Do</dt><dd id="jbTodo">0</dd></div></dl>
         </div>
-        <div class="card gh-act" data-a style="--i:3"><div class="gh-act-h"><span class="label">Commit per hari · semua branch</span><span class="gh-tip" id="ghTip">Arahkan ke batang untuk detail</span></div><div class="gh-bars" id="ghBars"></div></div>
+        <div class="card rs-mod"><span class="label">Per PIC · klik untuk memfilter</span><div id="jbMods"></div></div>
+        <div class="jb-pri" id="jbPri"></div>
       </div>
-      <div class="card gh-pr" data-a style="--i:3"><span class="label">Pull request · klik untuk detail</span><div class="gh-list" id="ghList"></div><div class="gh-d" id="ghD"></div></div>
+      <div class="card rs-list" data-a style="--i:3"><div class="rs-lh"><span class="label" id="jbLt">Semua PIC</span><div class="rs-f" id="jbF"></div></div><div id="jbRows"></div></div>
+      <div class="card rs-det" data-a style="--i:4" id="jbDet"></div>
     </div>
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
   </section>
@@ -370,7 +414,7 @@
       <div class="cl3">
         <div class="card"><span class="n">1</span><h3>Komponen dan alur yang rapi.</h3><p>Komponen reusable di <code class="ccode">shared/</code>, folder per fitur, dan jalur Home sampai Contact yang bisa dijalankan.</p></div>
         <div class="card"><span class="n">2</span><h3>Data nyata lewat API.</h3><p>Supabase untuk konten, pesan, login, dan gambar, dengan loading, error, dan empty state yang ditangani.</p></div>
-        <div class="card"><span class="n">3</span><h3>Proses tim yang tertelusur.</h3><p>Empat sprint di board Jira, 50 commit, dan 10 pull request yang tercatat di GitHub.</p></div>
+        <div class="card"><span class="n">3</span><h3>Proses tim yang tertelusur.</h3><p>Empat sprint dan 114 issue di board Jira, 111 di antaranya sudah selesai, dengan PIC yang jelas di tiap tugas.</p></div>
       </div>
     </div>
     <div class="end slide-dark-bg" data-at="1">
@@ -378,7 +422,7 @@
       <div class="card"><h3>Tautan</h3>
         <div class="lk"><small>Website</small><span>raven-incorporate.vercel.app</span></div>
         <div class="lk"><small>Repository</small><span>github.com/Rizksan28/proyek-raven-kelompok-5</span></div>
-        <div class="lk"><small>Board</small><span>Jira · proyek RVN</span></div>
+        <div class="lk"><small>Board</small><span><a href="https://vassellenhaatthayya.atlassian.net/jira/software/projects/RVN/boards/3/backlog" target="_blank" rel="noopener">vassellenhaatthayya.atlassian.net · proyek RVN</a></span></div>
         <div class="lk"><small>Demo</small><span>Home → Work → Detail → Contact → /admin</span></div>
       </div>
     </div>
@@ -452,7 +496,9 @@
 
 <script src="js/presentation.js"></script>
 <script src="js/testdata.js"></script>
+<script src="js/jiradata.js"></script>
 <script src="js/slides.js"></script>
 <script>Deck.start();</script>
+<script src="js/print.js"></script>
 </body>
 </html>
