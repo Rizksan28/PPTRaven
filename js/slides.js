@@ -303,16 +303,16 @@
   /* ---------- 14 sprint ---------- */
   const sprints = [
     ["Sprint 1 · 5–12 Nov", "Desain UI seluruh halaman selesai dan tervalidasi.", "M1: struktur utama dan alur halaman tervalidasi"],
-    ["Sprint 2 · 13–18 Nov", "Prototype dapat dinavigasi dan dievaluasi lewat kuesioner (18 responden).", "M2: fitur dan konten utama terintegrasi"],
-    ["Sprint 3 · 19–26 Nov", "Migrasi ke Vue + Tailwind, temuan kuesioner diperbaiki.", "M3: migrasi, evaluasi, persiapan presentasi"],
-    ["Sprint 4 · 9–16 Des", "Data rapi, modul admin selesai, evaluasi dan dokumentasi akhir.", "M4: modul admin, kuesioner, laporan akhir"]
+    ["Sprint 2 · 13–18 Nov", "Prototype dapat dinavigasi dan mulai dievaluasi lewat kuesioner (total 20 responden).", "M2: fitur dan konten utama terintegrasi"],
+    ["Sprint 3 · 19–26 Nov", "Migrasi Vue + Tailwind dan perbaikan di-carry over ke Sprint 4.", "M3: carry over ke Sprint 4"],
+    ["Sprint 4 · 9–16 Des", "Migrasi Vue, modul admin, data rapi, evaluasi dan dokumentasi akhir.", "M4: modul admin, kuesioner, laporan akhir"]
   ];
   /* detail per sprint, dari README (Sprint + Jadwal koordinasi) */
   const spInfo = [
     [["Milestone due", "12 Nov"], ["Review", "Weekly meeting Kamis 12 Nov"], ["Hasil", "Desain UI semua halaman"]],
     [["Milestone due", "18 Nov"], ["Status update #1", "18 Nov"], ["Review", "Weekly meeting Kamis 19 Nov"], ["Hasil", "Prototype dapat dinavigasi, evaluasi kuesioner"]],
-    [["Milestone due", "26 Nov"], ["Status update #2", "25 Nov"], ["Review", "Weekly meeting Kamis 26 Nov"], ["Hasil", "Website Vue + Tailwind, siap presentasi"]],
-    [["Milestone due", "16 Des"], ["Hasil", "Modul admin, kuesioner kelayakan, laporan akhir"]]
+    [["Milestone due", "26 Nov"], ["Status update #2", "25 Nov"], ["Review", "Weekly meeting Kamis 26 Nov"], ["Hasil", "Pekerjaan di-carry over ke Sprint 4"]],
+    [["Milestone due", "16 Des"], ["Hasil", "Website Vue + Tailwind, modul admin, kuesioner, laporan akhir"]]
   ];
   $("#tl").insertAdjacentHTML("beforeend", sprints.map((s, i) => `<button class="card spc" data-i="${i}"><span class="label">${s[0]}</span><h3>${s[1]}</h3><span class="ms">${s[2]}</span></button>`).join(""));
   $$(".spc").forEach(c => c.addEventListener("click", () => Deck.setStep(+c.dataset.i)));

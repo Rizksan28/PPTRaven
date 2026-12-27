@@ -27,7 +27,7 @@ Interaksi lain: klik atau arahkan kursor ke langkah Analysis–Launch di cover u
 
 ## Sebelum presentasi
 
-- Slide 15 menyebut evaluasi lewat kuesioner dengan 18 responden. Teksnya ada di `js/slides.js`; sesuaikan kalau datanya berubah.
+- Slide 15 menyebut evaluasi lewat kuesioner dengan total 20 responden. Teksnya ada di `js/slides.js`; sesuaikan kalau datanya berubah.
 - Slide 13 dan 14 memakai hasil uji dari `Test_case_Raven_hasil_revisi.xlsx` (45 test case: 44 lulus, 0 gagal, 1 belum diuji; 4 test case validasi lulus setelah harapannya direvisi pada 22 Des 2026 tanpa uji ulang, dan IMG-03 lulus setelah satu baris kode di ImageField.vue diperbaiki dan diverifikasi manual). CON-03, IMG-02, dan IMG-04 diuji ke backend production pada 27 Des 2026; hasilnya ada di `js/testdata.js` dan perlu disalin juga ke Excel. Datanya ada di `js/testdata.js`. Kalau Excel diperbarui, ekstrak ulang ke file itu. 10 test case dijalankan dengan mock Supabase (hanya membuktikan perilaku frontend), dan 1 (ADL-07, butuh akun non-admin) belum diuji; ini tertulis di slide.
 - Kolom "Tindak lanjut (usulan)" di slide 14 adalah analisis atas hasil uji dan kode, bukan perbaikan yang sudah dikerjakan. Sesuaikan kalau tim sudah memperbaikinya.
 - Respons di slide 11 dan data di tampilan "Ada data" slide 12 adalah contoh bentuk data, bukan data asli. Tunjukkan request-response asli lewat demo di website (DevTools, tab Network).
