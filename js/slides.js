@@ -261,7 +261,7 @@
     $("#rsDet").innerHTML = t ? `<div class="dh"><span class="id">${t.id}</span><span class="pill-s ${stKey[t.st]}">${t.st}</span></div>
       <h3>${esc(t.var)}</h3>
       <p class="meta">${esc(t.mod)} · prioritas ${t.pri} · kelas ${t.kls}</p>
-      <dl><div><dt>Data uji dan langkah</dt><dd>${esc(t.step)}</dd></div><div><dt>Hasil diharapkan${t.rev ? " (direvisi)" : ""}</dt><dd>${esc(t.exp)}</dd></div>${t.rev ? `<div class="rv"><dt>Harapan awal, 22 Des 2026 direvisi</dt><dd>${esc(t.rev)}</dd></div>` : ""}<div><dt>Hasil aktual (uji 16 Des 2026)</dt><dd>${esc(t.act)}</dd></div>${t.fix ? `<div class="fx"><dt>Perbaikan kode, 22 Des 2026</dt><dd>${esc(t.fix)}</dd></div>` : ""}</dl>
+      <dl><div><dt>Data uji dan langkah</dt><dd>${esc(t.step)}</dd></div><div><dt>Hasil diharapkan${t.rev ? " (direvisi)" : ""}</dt><dd>${esc(t.exp)}</dd></div>${t.rev ? `<div class="rv"><dt>Harapan awal, 22 Des 2026 direvisi</dt><dd>${esc(t.rev)}</dd></div>` : ""}<div><dt>Hasil aktual (uji ${t.date || "16 Des 2026"})</dt><dd>${esc(t.act)}</dd></div>${t.fix ? `<div class="fx"><dt>Perbaikan kode, 22 Des 2026</dt><dd>${esc(t.fix)}</dd></div>` : ""}</dl>
       <span class="how ${t.how}">${howLabel[t.how]}</span>` : `<p class="rs-none">Pilih test case di sebelah kiri.</p>`;
   }
   $$("#rsMods button").forEach(b => b.addEventListener("click", () => { rsMod = b.dataset.m; paintRs(); }));
@@ -351,15 +351,15 @@
   Deck.on("sprint", { enter() { wfI = 0; paintWf(); } });
   addEventListener("resize", () => { if (Deck.slide("sprint").classList.contains("is-active")) spEnter(Deck.step); });
 
-  /* ---------- 15 GitHub (data repo per 10 Des 2026) ---------- */
-  const commitsPerDay = { "2026-11-06": 1, "2026-11-14": 3, "2026-11-15": 4, "2026-11-16": 10, "2026-11-17": 1, "2026-11-18": 1, "2026-11-28": 2, "2026-12-03": 13, "2026-12-04": 7, "2026-12-08": 4, "2026-12-09": 3 };
+  /* ---------- 15 GitHub (data repo per 27 Des 2026) ---------- */
+  const commitsPerDay = { "2026-11-06": 1, "2026-11-14": 3, "2026-11-15": 4, "2026-11-16": 10, "2026-11-17": 1, "2026-11-18": 1, "2026-11-28": 2, "2026-12-03": 13, "2026-12-04": 7, "2026-12-08": 4, "2026-12-09": 3, "2026-12-27": 1 };
   const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const days = [];
-  for (let d = new Date(Date.UTC(2026, 10, 6)); d <= new Date(Date.UTC(2026, 11, 9)); d.setUTCDate(d.getUTCDate() + 1)) {
+  for (let d = new Date(Date.UTC(2026, 10, 6)); d <= new Date(Date.UTC(2026, 11, 27)); d.setUTCDate(d.getUTCDate() + 1)) {
     const k = d.toISOString().slice(0, 10); days.push([k, commitsPerDay[k] || 0, `${d.getUTCDate()} ${bulan[d.getUTCMonth()]}`]);
   }
   const maxC = Math.max(...days.map(d => d[1]));
-  $("#ghBars").innerHTML = days.map(d => `<div class="gb${d[1] ? "" : " z"}" data-t="${d[2]}: ${d[1]} commit"><i style="height:${d[1] ? Math.max(6, d[1] / maxC * 100) : 2}%"></i>${["6 Nov", "16 Nov", "28 Nov", "3 Des", "9 Des"].includes(d[2]) ? `<small>${d[2]}</small>` : ""}</div>`).join("");
+  $("#ghBars").innerHTML = days.map(d => `<div class="gb${d[1] ? "" : " z"}" data-t="${d[2]}: ${d[1]} commit"><i style="height:${d[1] ? Math.max(6, d[1] / maxC * 100) : 2}%"></i>${["6 Nov", "16 Nov", "28 Nov", "3 Des", "9 Des", "27 Des"].includes(d[2]) ? `<small>${d[2]}</small>` : ""}</div>`).join("");
   $$("#ghBars .gb").forEach(b => {
     b.addEventListener("mouseenter", () => { $("#ghTip").textContent = b.dataset.t; b.classList.add("is-on"); });
     b.addEventListener("mouseleave", () => { $("#ghTip").textContent = "Arahkan ke batang untuk detail"; b.classList.remove("is-on"); });

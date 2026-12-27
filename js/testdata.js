@@ -35,9 +35,10 @@ window.TESTS = [
   "exp": "Tidak tersimpan pesan dengan nama kosong.",
   "kls": "I2",
   "pri": "Sedang",
-  "st": "Belum diuji",
-  "how": "backend",
-  "act": "Memastikan pesan dengan nama hanya spasi ('   ') tidak tersimpan membutuhkan constraint database PostgreSQL nyata pada tabel public.messages (schema.sql)."
+  "st": "Lulus",
+  "how": "prod",
+  "date": "27 Des 2026",
+  "act": "Form menampilkan \"Pesan gagal terkirim\" di production. Request POST /rest/v1/messages dengan nama kosong (hasil trim) ditolak database: HTTP 400, kode 23514, constraint messages_name_check. Tidak ada pesan tersimpan."
  },
  {
   "id": "CON-04",
@@ -423,9 +424,10 @@ window.TESTS = [
   "exp": "Ditolak, tidak ada file masuk bucket.",
   "kls": "I1",
   "pri": "Tinggi",
-  "st": "Belum diuji",
-  "how": "backend",
-  "act": "ImageField.vue tidak memeriksa tipe MIME di sisi JS pada input file; penolakan file PDF 100 KB bergantung pada policy allowed_mime_types bucket Storage raven-images di backend Supabase."
+  "st": "Lulus",
+  "how": "prod",
+  "date": "27 Des 2026",
+  "act": "Diuji langsung ke API bucket raven-images tanpa token admin, bukan lewat form admin: PDF 100 KB ditolak dengan pesan \"mime type application/pdf is not supported\" (415). File tidak tersimpan."
  },
  {
   "id": "IMG-03",
@@ -449,9 +451,10 @@ window.TESTS = [
   "exp": "Ditolak, tidak ada file tersimpan.",
   "kls": "I3",
   "pri": "Tinggi",
-  "st": "Belum diuji",
-  "how": "backend",
-  "act": "Menguji unggahan langsung ke bucket raven-images tanpa token admin membutuhkan pengujian policy RLS Storage nyata di backend Supabase."
+  "st": "Lulus",
+  "how": "prod",
+  "date": "27 Des 2026",
+  "act": "Unggah PNG ke bucket raven-images tanpa token admin ditolak: 403, \"new row violates row-level security policy\". File tidak tersimpan."
  },
  {
   "id": "ADX-01",
