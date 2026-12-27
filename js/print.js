@@ -21,6 +21,7 @@
     const snap = (sl) => {
       const c = sl.cloneNode(true);
       /* id sengaja dipertahankan: banyak aturan gaya memakai id (#cover, #rsRows, ...). Id ganda tidak masalah untuk cetak statis. */
+      $$("[data-count]", c).forEach(e => { e.textContent = e.dataset.count; });   // angka yang dianimasikan: langsung tampil nilai akhir
       c.removeAttribute("inert"); c.removeAttribute("aria-hidden");
       $$("[inert]", c).forEach(e => e.removeAttribute("inert"));
       c.className = "slide print-page" + (sl.classList.contains("dark") ? " dark" : "");

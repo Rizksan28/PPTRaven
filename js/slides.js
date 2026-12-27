@@ -478,14 +478,64 @@
     <span class="pic">${m.pic}</span><ul>${m.work.map(w => `<li>${w}</li>`).join("")}</ul><div class="ev">${m.full}<br>${jiraEv(m.name)}</div></div>`).join("");
 
   /* ---------- 16 closing ---------- */
+  /* ================= 10 slide utama: ringkasan; detailnya ada di lampiran (memakai data dari blok lain di file ini) ================= */
+  $("#mTeam").innerHTML = team.map(m => `<div class="card mt"><img src="${m.photo}" alt="${m.name}"><div><b>${m.name}</b><span class="pos">${m.pos}</span><p class="role">${m.role}</p><p class="foc">${m.focus}</p></div></div>`).join("");
+
+  $("#mSw").innerHTML = tokens.slice(0, 5).map(t => `<span class="sw"><i style="background:${t[1]}"></i>${t[0]}</span>`).join("");
+  $("#mHeur").innerHTML = `<span class="label">Heuristik yang dipakai · contoh buktinya</span>` + heur.map((h, i) => `<div class="mh"><span class="n">${String(i + 1).padStart(2, "0")}</span><div><b>${h[0]}</b><span>${esc(h[2][0])}</span></div></div>`).join("");
+
+  $("#mFlow").innerHTML = ["Pengunjung|browser", "Vue 3 SPA|di Vercel", "Supabase|Auth, database, Storage"].map((x, i) => { const [a, b] = x.split("|"); return `${i ? '<span class="ar2" aria-hidden="true">→</span>' : ""}<div class="hw"><b>${a}</b><span>${b}</span></div>`; }).join("");
+  $("#mTech").innerHTML = `<span class="label">Teknologi dan perannya</span>` + tech.map(t => `<div class="mt-r"><b>${t[1]}</b><span>${esc(t[3])}</span><i>${t[2]}</i></div>`).join("");
+
+  /* slide 8: ringkasan pengujian, dihitung dari js/testdata.js */
+  (() => {
+    const okN3 = count(T, "Lulus"), badN = count(T, "Gagal"), waitN = count(T, "Belum diuji");
+    const Cc = 2 * Math.PI * 100;
+    $("#mtRing").style.strokeDasharray = Cc; $("#mtRing").style.strokeDashoffset = Cc * (1 - okN3 / T.length);
+    $("#mtPct").textContent = `${Math.round(okN3 / T.length * 100)}%`;
+    $("#mtOk").textContent = okN3; $("#mtBad").textContent = badN; $("#mtWait").textContent = waitN;
+    $("#uji-ringkas .title").innerHTML = `Diuji per variabel, <em>${okN3} dari ${T.length} lulus.</em>`;
+    const hw3 = { selenium: T.filter(t => t.how === "selenium").length, mock: T.filter(t => t.how === "mock").length, prod: T.filter(t => t.how === "prod").length, backend: T.filter(t => t.how === "backend").length };
+    $("#mtChips").innerHTML = [["selenium", "Selenium di localhost"], ["mock", "Selenium dengan mock Supabase"], ["prod", "Langsung di production"], ["backend", "Menunggu backend nyata"]].filter(([k]) => hw3[k]).map(([k, n]) => `<span><b>${hw3[k]}</b>${n}</span>`).join("");
+    $("#mtMods").innerHTML = mods.map(m => { const l = T.filter(t => t.mod === m); const o = count(l, "Lulus"), b = count(l, "Gagal"), w = count(l, "Belum diuji"); return `<div class="mm"><span class="mn">${esc(m)}</span><span class="mb"><i class="ok" style="flex:${o}"></i><i class="bad" style="flex:${b}"></i><i class="wait" style="flex:${w}"></i></span><span class="mc">${o}/${l.length}</span></div>`; }).join("");
+    const rv = T.filter(t => t.rev && !t.fix), fx3 = T.filter(t => t.fix), op = T.filter(t => t.st !== "Lulus");
+    const rows = [];
+    if (rv.length) rows.push(`<div class="mf"><b>${rv.length}</b><span>lulus setelah harapan direvisi (${rv.map(t => t.id).join(", ")}): kolom wajib ditolak validasi browser, pesan khusus tidak sempat tampil.</span></div>`);
+    if (fx3.length) rows.push(`<div class="mf"><b>${fx3.length}</b><span>lulus setelah kode diperbaiki (${fx3.map(t => t.id).join(", ")}): pesan error ukuran gambar kini menyebut batasnya.</span></div>`);
+    if (op.length) rows.push(`<div class="mf wait"><b>${op.length}</b><span>belum diuji: ${op.map(t => `${t.id} (${esc(t.var)})`).join(", ")}.</span></div>`);
+    $("#mtFind").innerHTML = rows.join("");
+  })();
+
+  /* slide 9: sprint, ringkasan Jira, dan kontribusi */
+  (() => {
+    $("#tim-manajemen .title").innerHTML = `Empat sprint, <em>${J.length} issue di Jira.</em>`;
+    $("#mSprints").innerHTML = sprints.map(s => `<div class="card ms-c"><span class="label">${s[0]}</span><h3>${s[1]}</h3><small>${s[2]}</small></div>`).join("");
+    const dn = jCount(J, "Done"), Cj = 2 * Math.PI * 100;
+    $("#mjRing").style.strokeDasharray = Cj; $("#mjRing").style.strokeDashoffset = Cj * (1 - dn / J.length);
+    $("#mjPct").textContent = `${Math.round(dn / J.length * 100)}%`;
+    $("#mjCnt").innerHTML = `<b>${dn}</b> dari ${J.length} issue selesai<br><span>${jCount(J, "In Review")} In Review · ${jCount(J, "To Do")} To Do</span>`;
+    $("#mjPic").innerHTML = pics.map(p => { const l = J.filter(x => x.who === p); return `<div class="mm"><span class="mn">${p}</span><span class="mb"><i class="ok" style="flex:${jCount(l, "Done")}"></i><i class="wait" style="flex:${jCount(l, "In Review")}"></i><i class="todo" style="flex:${jCount(l, "To Do")}"></i></span><span class="mc">${jCount(l, "Done")}/${l.length}</span></div>`; }).join("");
+    $("#mContrib").innerHTML = team.map(m => `<div class="card mc-c"><div class="top"><img src="${m.photo}" alt="${m.name}"><div><b>${m.name}</b><span>${m.pic}</span></div></div><ul>${m.work.slice(0, 3).map(w => `<li>${w}</li>`).join("")}</ul><div class="ev">${jiraEv(m.name)}</div></div>`).join("");
+  })();
+
+  /* daftar lampiran (dibuat dari atribut data-code) dan kode lampiran di footer */
+  (() => {
+    const lamp = $$("section.slide[data-backup][data-code]").filter(s => s.id !== "lampiran");
+    const groups = { A: "Identitas dan UI", B: "Arsitektur dan teknologi", C: "Flow dan state", D: "API dan data", E: "Pengujian", F: "Tim dan manajemen", G: "Pendukung" };
+    $("#lampGrid").innerHTML = Object.entries(groups).map(([g, name]) => `<div class="card lg"><h3><b>${g}</b>${name}</h3>${lamp.filter(s => s.dataset.code[0] === g).map(s => `<button data-id="${s.id}"><span class="id">${s.dataset.code}</span>${esc(s.dataset.title)}</button>`).join("")}</div>`).join("");
+    $$("#lampGrid button").forEach(b => b.addEventListener("click", () => Deck.go(b.dataset.id)));
+    lamp.forEach(s => { const f = $(".s-foot span", s); if (f) f.textContent = `Raven · Kelompok 5 · Lampiran ${s.dataset.code}`; });
+  })();
+
+
   Deck.on("penutup", { step(n) { document.body.classList.toggle("no-brand", n === 1); }, leave() { document.body.classList.remove("no-brand"); } });
 
   /* ---------- C1 rubric map ---------- */
   const rub = [
-    ["Implementasi UI dan Integrasi", "50%", "Teknologi, Arsitektur, BaseButton, User flow, State, API, Loading/Error/Empty (slide 7–13)"],
-    ["Testing dan Prinsip Desain Interaksi", "10%", "Heuristik (slide 6), strategi, hasil uji, temuan, dan uji perangkat (slide 14–17)"],
+    ["Implementasi UI dan Integrasi", "50%", "Arsitektur dan teknologi (slide 5), flow dan state (slide 6), API dan data (slide 7); detail di Lampiran B, C, D"],
+    ["Testing dan Prinsip Desain Interaksi", "10%", "Heuristik (slide 4), strategi, hasil uji, temuan, dan uji perangkat (slide 8); detail di Lampiran A dan E"],
     ["Oral Presentation / Pitch Deck", "20%", "Struktur 8 bagian deck ini dan demo live"],
-    ["Kinerja Tim dan Manajemen Proyek", "20%", "Identitas tim, Sprint, Board Jira, Kontribusi (slide 3, 18, 19, 20)"]
+    ["Kinerja Tim dan Manajemen Proyek", "20%", "Identitas tim (slide 2), Sprint, Board Jira, dan Kontribusi (slide 9); detail di Lampiran F"]
   ];
   $("#rbT").innerHTML = `<div class="h">Komponen penilaian</div><div class="h">Bobot</div><div class="h">Dijawab di</div>` + rub.map(r => `<div class="w">${r[0]}</div><div class="pct">${r[1]}</div><div>${r[2]}</div>`).join("");
 })();

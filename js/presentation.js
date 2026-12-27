@@ -88,7 +88,7 @@
     });
     Deck.cur = i;
     const back = isBack(i), list = back ? backs : mains, pos = list.indexOf(i);
-    $("#counter").innerHTML = back ? `<b>C${pos + 1}</b> / ${list.length}` : `<b>${String(pos + 1).padStart(2, "0")}</b> / ${list.length}`;
+    $("#counter").innerHTML = back ? `<b>${slides[i].dataset.code || "L" + (pos + 1)}</b> / ${list.length}` : `<b>${String(pos + 1).padStart(2, "0")}</b> / ${list.length}`;
     $("#slideName").textContent = slides[i].dataset.title || "";
     $("#progress i").style.width = back ? "100%" : `${((pos + 1) / list.length) * 100}%`;
     document.body.classList.toggle("in-backup", back);
@@ -261,7 +261,7 @@
       return b;
     };
     mains.forEach((i, k) => $("#ovMain").appendChild(tile(i, String(k + 1).padStart(2, "0"))));
-    backs.forEach((i, k) => $("#ovBack").appendChild(tile(i, `C${k + 1}`)));
+    backs.forEach((i, k) => $("#ovBack").appendChild(tile(i, slides[i].dataset.code || `L${k + 1}`)));
     $("#prevBtn").addEventListener("click", prev);
     $("#nextBtn").addEventListener("click", next);
     $("#fsBtn").addEventListener("click", toggleFS);
