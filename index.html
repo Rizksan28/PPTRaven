@@ -289,15 +289,31 @@
 
   <!-- 13 TESTING -->
   <section class="slide" id="testing" data-title="Testing" aria-label="Testing dan hasil pengujian">
-    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Testing &amp; hasil pengujian</div><h2 class="title" data-a style="--i:1">Test case dari <em>kriteria penerimaan.</em></h2></header>
-    <div class="s-body ts">
-      <div class="tc" id="tc" data-a style="--i:2"></div>
-      <div class="ts-r" data-a style="--i:3">
-        <div class="ring2"><svg viewBox="0 0 250 250"><circle class="bg" cx="125" cy="125" r="100"/><circle class="fg" id="tsRing" cx="125" cy="125" r="100"/></svg><div><b id="tsN">0/7</b><small>pass</small></div></div>
-        <div class="card"><b>PIC testing: Raka (QA).</b> Strategi: uji fungsional manual per requirement (FR/NFR), uji responsif di 4 lebar layar, dan kuesioner kelayakan (SUS) 20 responden untuk NFR-03.</div>
-        <div class="card warnc"><b>Catatan penyaji:</b> tandai Pass/Fail sesuai hasil uji tim. Pilihan tersimpan di browser ini. Repo belum memiliki unit test otomatis.</div>
-        <div class="mini"><button id="tsClear">Kosongkan hasil</button></div>
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Testing &amp; hasil pengujian</div><h2 class="title" data-a style="--i:1">45 test case, <em>41 lulus.</em></h2></header>
+    <div class="s-body rs" data-keep-cursor>
+      <div class="rs-l" data-a style="--i:2">
+        <div class="card rs-sum">
+          <div class="ring2"><svg viewBox="0 0 250 250"><circle class="bg" cx="125" cy="125" r="100"/><circle class="fg" id="rsRing" cx="125" cy="125" r="100"/></svg><div><b id="rsPct">0%</b><small>lulus</small></div></div>
+          <dl class="rs-cnt"><div class="ok"><dt>Lulus</dt><dd id="rsOk">0</dd></div><div class="bad"><dt>Gagal</dt><dd id="rsBad">0</dd></div><div class="wait"><dt>Belum diuji</dt><dd id="rsWait">0</dd></div></dl>
+        </div>
+        <div class="card rs-mod"><span class="label">Per modul · klik untuk melihat</span><div id="rsMods"></div></div>
       </div>
+      <div class="card rs-list" data-a style="--i:3"><div class="rs-lh"><span class="label" id="rsLt">Semua modul</span><div class="rs-f" id="rsF"></div></div><div id="rsRows"></div></div>
+      <div class="card rs-det" data-a style="--i:4" id="rsDet"></div>
+    </div>
+    <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
+  </section>
+
+  <!-- 13b TEMUAN -->
+  <section class="slide" id="temuan" data-title="Temuan dan tindak lanjut" aria-label="Temuan pengujian dan tindak lanjut">
+    <header class="s-head"><div class="kicker" data-a style="--i:0">07 · Temuan &amp; tindak lanjut</div><h2 class="title" data-a style="--i:1">4 hal yang <em>belum diuji.</em></h2></header>
+    <div class="s-body tf" data-keep-cursor>
+      <div class="tf-l" data-a style="--i:2">
+        <div class="tf-how" id="tfHow"></div>
+        <div class="tf-list" id="tfList"></div>
+        <div class="card tf-rev" id="tfRev"></div>
+      </div>
+      <div class="card tf-det" data-a style="--i:3" id="tfDet"></div>
     </div>
     <footer class="s-foot"><span>Raven · Kelompok 5</span></footer>
   </section>
@@ -435,6 +451,7 @@
 </main>
 
 <script src="js/presentation.js"></script>
+<script src="js/testdata.js"></script>
 <script src="js/slides.js"></script>
 <script>Deck.start();</script>
 </body>

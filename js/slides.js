@@ -226,38 +226,79 @@
   $("#leReload").addEventListener("click", () => { leSet("load"); paintLe("load"); });
   Deck.on("keadaan", { enter() { leSet("load"); paintLe("load"); } });
 
-  /* ---------- 13 testing ---------- */
-  const tcs = [
-    ["TC-01", "Navigasi dari Home ke Work, Services, Team, About, Contact", "Semua halaman terbuka, ringkasan tim tampil (FR-01)"],
-    ["TC-02", "Klik satu karya di halaman Work", "Detail sesuai slug, memuat kontribusi anggota (FR-02)"],
-    ["TC-03", "Buka /work/slug-yang-salah", "Dialihkan ke /work"],
-    ["TC-04", "Kirim form Contact dengan data valid", "Tersimpan di tabel messages, pesan sukses (FR-07)"],
-    ["TC-05", "Kirim form saat API gagal", "Pesan error dan tombol kirim lewat email"],
-    ["TC-06", "Admin mengubah karya di /admin", "Perubahan tampil di Work untuk pengunjung (FR-06)"],
-    ["TC-07", "Buka di lebar 375, 768, 1024, 1280 px", "Tidak ada scroll horizontal (NFR-01)"]
-  ];
-  const KEY = "raven-deck-tc";
-  let res = store.get(KEY) || {};
-  $("#tc").innerHTML = `<div class="tcr hd"><span>ID</span><span>Skenario</span><span>Hasil diharapkan</span><span style="text-align:right">Hasil</span></div>` +
-    tcs.map(t => `<div class="tcr" data-id="${t[0]}"><span class="id">${t[0]}</span><span class="sc">${esc(t[1])}</span><span class="ex">${esc(t[2])}</span><span class="pf"><button data-v="pass" aria-pressed="false">Pass</button><button data-v="fail" aria-pressed="false">Fail</button></span></div>`).join("");
-  const C = 2 * Math.PI * 100; $("#tsRing").style.strokeDasharray = C;
-  function paintTc() {
-    $$(".tcr[data-id]").forEach(r => {
-      const v = res[r.dataset.id] || "";
-      r.classList.toggle("pass", v === "pass"); r.classList.toggle("fail", v === "fail");
-      $$("button", r).forEach(b => { b.classList.toggle("is-on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); });
-    });
-    const p = Object.values(res).filter(v => v === "pass").length, f = Object.values(res).filter(v => v === "fail").length;
-    $("#tsN").textContent = `${p}/${tcs.length}`;
-    $("#tsN").nextElementSibling.textContent = f ? `pass · ${f} fail` : "pass";
-    $("#tsRing").style.strokeDashoffset = C * (1 - p / tcs.length);
+  /* ---------- 13 hasil pengujian (data: js/testdata.js, dari Test_case_Raven_hasil_lengkap.xlsx) ---------- */
+  const T = window.TESTS || [];
+  const stKey = { "Lulus": "ok", "Gagal": "bad", "Belum diuji": "wait" };
+  const howLabel = { selenium: "Selenium · localhost", mock: "Selenium · mock Supabase", backend: "Butuh backend nyata", prod: "Production" };
+  const count = (list, s) => list.filter(t => t.st === s).length;
+  const mods = [...new Set(T.map(t => t.mod))];
+  const C2 = 2 * Math.PI * 100; $("#rsRing").style.strokeDasharray = C2;
+  const okN = count(T, "Lulus");
+  $("#rsPct").textContent = `${Math.round(okN / T.length * 100)}%`;
+  $("#rsOk").textContent = okN; $("#rsBad").textContent = count(T, "Gagal"); $("#rsWait").textContent = count(T, "Belum diuji");
+  $("#rsRing").style.strokeDashoffset = C2 * (1 - okN / T.length);
+  $("#testing .title").innerHTML = `${T.length} test case, <em>${okN} lulus.</em>`;
+  $("#rsMods").innerHTML = [["Semua modul", T], ...mods.map(m => [m, T.filter(t => t.mod === m)])].map(([m, l], i) => {
+    const o = count(l, "Lulus"), b = count(l, "Gagal"), w = count(l, "Belum diuji");
+    return `<button data-m="${i ? esc(m) : ""}" aria-pressed="false"><span class="mn">${esc(m)}</span><span class="mb"><i class="ok" style="flex:${o}"></i><i class="bad" style="flex:${b}"></i><i class="wait" style="flex:${w}"></i></span><span class="mc">${o}/${l.length}</span></button>`;
+  }).join("");
+  let rsMod = "", rsFil = "", rsSel = null;
+  $("#rsF").innerHTML = [["", "Semua"], ["Lulus", "Lulus"], ["Gagal", "Gagal"], ["Belum diuji", "Belum"]].map(f => `<button data-f="${f[0]}" aria-pressed="false">${f[1]}</button>`).join("");
+  function paintRs() {
+    $$("#rsMods button").forEach(b => { const on = b.dataset.m === rsMod; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    $$("#rsF button").forEach(b => { const on = b.dataset.f === rsFil; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    const list = T.filter(t => (!rsMod || t.mod === rsMod) && (!rsFil || t.st === rsFil));
+    $("#rsLt").textContent = `${rsMod || "Semua modul"} · ${list.length} test case`;
+    $("#rsRows").innerHTML = list.length ? list.map(t => `<button class="trow" data-id="${t.id}" aria-pressed="false"><span class="d ${stKey[t.st]}"></span><span class="id">${t.id}</span><span class="v">${esc(t.var)}</span></button>`).join("") : `<p class="rs-none">Tidak ada test case dengan filter ini.</p>`;
+    $$("#rsRows .trow").forEach(r => r.addEventListener("click", () => selectRs(r.dataset.id)));
+    if (!list.some(t => t.id === rsSel)) rsSel = list.length ? list[0].id : null;
+    showRs();
   }
-  $$(".tcr[data-id] button").forEach(b => b.addEventListener("click", () => {
-    const id = b.closest(".tcr").dataset.id;
-    res[id] = res[id] === b.dataset.v ? "" : b.dataset.v; store.set(KEY, res); paintTc();
-  }));
-  $("#tsClear").addEventListener("click", () => { res = {}; store.set(KEY, res); paintTc(); });
-  paintTc();
+  function selectRs(id) { rsSel = id; showRs(); }
+  function showRs() {
+    $$("#rsRows .trow").forEach(r => { const on = r.dataset.id === rsSel; r.classList.toggle("is-on", on); r.setAttribute("aria-pressed", on); });
+    const t = T.find(x => x.id === rsSel);
+    $("#rsDet").innerHTML = t ? `<div class="dh"><span class="id">${t.id}</span><span class="pill-s ${stKey[t.st]}">${t.st}</span></div>
+      <h3>${esc(t.var)}</h3>
+      <p class="meta">${esc(t.mod)} · prioritas ${t.pri} · kelas ${t.kls}</p>
+      <dl><div><dt>Data uji dan langkah</dt><dd>${esc(t.step)}</dd></div><div><dt>Hasil diharapkan${t.rev ? " (direvisi)" : ""}</dt><dd>${esc(t.exp)}</dd></div>${t.rev ? `<div class="rv"><dt>Harapan awal, 22 Des 2026 direvisi</dt><dd>${esc(t.rev)}</dd></div>` : ""}<div><dt>Hasil aktual (uji 16 Des 2026)</dt><dd>${esc(t.act)}</dd></div>${t.fix ? `<div class="fx"><dt>Perbaikan kode, 22 Des 2026</dt><dd>${esc(t.fix)}</dd></div>` : ""}</dl>
+      <span class="how ${t.how}">${howLabel[t.how]}</span>` : `<p class="rs-none">Pilih test case di sebelah kiri.</p>`;
+  }
+  $$("#rsMods button").forEach(b => b.addEventListener("click", () => { rsMod = b.dataset.m; paintRs(); }));
+  $$("#rsF button").forEach(b => b.addEventListener("click", () => { rsFil = b.dataset.f; paintRs(); }));
+  Deck.on("testing", { enter() { rsMod = ""; rsFil = ""; rsSel = null; paintRs(); } });
+
+  /* ---------- 13b temuan dan tindak lanjut (analisis atas hasil uji dan kode ProjectForm, MemberForm, ImageField) ---------- */
+  const fx = {
+    "ADK-02": ["Pesan khusus tidak tampil; yang muncul validasi bawaan browser.", "Kolom Nama diberi atribut required, jadi browser menolak lebih dulu dan pesan \"Nama dan slug wajib diisi.\" di ProjectForm tidak sempat tampil. Tidak ada data kosong yang diterima.", "Pilih satu: samakan harapan test dengan perilaku sekarang (validasi browser), atau tambahkan novalidate agar pesan Raven yang tampil."],
+    "ADK-03": ["Sama dengan ADK-02, untuk kolom Slug.", "Kolom Slug juga required, sehingga validasi browser menolak lebih dulu dan pesan khusus tidak tampil.", "Ikuti keputusan yang sama dengan ADK-02 supaya perilakunya seragam."],
+    "ADK-07": ["Pesan \"Gambar cover wajib diisi.\" tidak tampil.", "Kolom cover memakai required, jadi yang tampil validasi bawaan browser. Penolakannya tetap terjadi.", "Ikuti keputusan yang sama dengan ADK-02."],
+    "ADT-02": ["Pesan \"Nama wajib diisi.\" tidak tampil di form anggota.", "MemberForm punya pesan khusus, tetapi kolom Nama required sehingga validasi browser lebih dulu.", "Ikuti keputusan yang sama dengan ADK-02, sekalian untuk MemberForm."],
+    "IMG-03": ["File 3 MB ditolak, tetapi teksnya \"File terlalu besar\", bukan \"Maks 2048 KB\".", "Penolakan di sisi klien bekerja (0 upload). Tulisan \"Maks 2048 KB\" sudah ada, tetapi sebagai keterangan di samping tombol, bukan pesan galat.", "Ubah pesan galat menjadi \"File terlalu besar, maks 2048 KB\", atau ubah harapan test. Perubahannya satu kalimat di ImageField."],
+    "CON-03": ["Nama hanya spasi: belum bisa dibuktikan.", "Penolakan bergantung pada constraint tabel messages di database (schema.sql), bukan pada form. Perlu Supabase nyata.", "Uji di project Supabase staging dengan constraint terpasang."],
+    "ADL-07": ["Akun non-admin menyimpan karya: belum diuji.", "Penolakannya dilakukan Row Level Security lewat fungsi is_admin() di database. Perlu akun non-admin nyata.", "Buat satu akun uji non-admin di Supabase, lalu coba simpan."],
+    "IMG-02": ["Unggah PDF: belum diuji, dan form tidak punya cek tipe di JavaScript.", "ImageField hanya memakai accept pada pemilih file, yang bisa dilewati. Penjaga sesungguhnya adalah allowed_mime_types pada bucket raven-images.", "Uji unggahan PDF ke bucket nyata. Opsional: tambahkan cek tipe di ImageField agar galat muncul lebih cepat."],
+    "IMG-04": ["Unggah tanpa login: belum diuji.", "Dijaga oleh policy Storage (hanya admin). Perlu pemanggilan langsung ke bucket tanpa token.", "Kirim request tanpa token ke bucket raven-images dan pastikan ditolak."]
+  };
+  const open = T.filter(t => t.st !== "Lulus").sort((a, b) => (a.st === "Gagal" ? 0 : 1) - (b.st === "Gagal" ? 0 : 1));
+  $("#temuan .title").innerHTML = count(T, "Gagal") ? `${open.length} hal yang <em>belum lulus.</em>` : `${open.length} hal yang <em>belum diuji.</em>`;
+  const revised = T.filter(t => t.rev && !t.fix), fixed = T.filter(t => t.fix);
+  $("#tfRev").innerHTML = `<b>${revised.length} lulus setelah harapannya direvisi (22 Des 2026)</b>
+    <p>${revised.map(t => t.id).join(", ")}: kolom wajib diisi ditolak oleh validasi bawaan browser, jadi pesan khusus Raven tidak sempat tampil. Hasil aktualnya tidak diubah dan tidak diuji ulang; yang disesuaikan hanya kolom harapan.</p>
+    ${fixed.length ? `<b class="b2">${fixed.length} lulus setelah kodenya diperbaiki (22 Des 2026)</b><p>${fixed.map(t => t.id).join(", ")}: pesan error unggah gambar besar kini menyebut batasnya ("File terlalu besar, maks 2048 KB"). Satu baris di ImageField.vue, diverifikasi ulang manual di browser (mode lokal, batas 400 KB). Belum dijalankan ulang lewat Selenium dengan mock Supabase.</p>` : ""}`;
+  const hw = ["selenium", "mock", "prod", "backend"].map(k => [k, T.filter(t => t.how === k).length]);
+  $("#tfHow").innerHTML = hw.map(([k, n]) => `<div class="hw ${k}"><b>${n}</b><span>${howLabel[k]}</span></div>`).join("");
+  $("#tfList").innerHTML = open.map(t => `<button data-id="${t.id}" aria-pressed="false"><span class="d ${stKey[t.st]}"></span><span class="id">${t.id}</span><span class="v">${esc(fx[t.id] ? fx[t.id][0] : t.var)}</span></button>`).join("");
+  let tfSel = open[0] && open[0].id;
+  function showTf() {
+    $$("#tfList button").forEach(b => { const on = b.dataset.id === tfSel; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+    const t = T.find(x => x.id === tfSel), f = fx[tfSel];
+    if (!t || !f) return;
+    $("#tfDet").innerHTML = `<div class="dh"><span class="id">${t.id}</span><span class="pill-s ${stKey[t.st]}">${t.st}</span></div><h3>${esc(t.var)}</h3><p class="meta">${esc(t.mod)} · prioritas ${t.pri}</p>
+      <dl><div><dt>Yang terjadi</dt><dd>${esc(f[1])}</dd></div><div><dt>Harapan test</dt><dd>${esc(t.exp)}</dd></div><div><dt>Tindak lanjut (usulan)</dt><dd>${esc(f[2])}</dd></div></dl>`;
+  }
+  $$("#tfList button").forEach(b => b.addEventListener("click", () => { tfSel = b.dataset.id; showTf(); }));
+  Deck.on("temuan", { enter() { tfSel = open[0] && open[0].id; showTf(); } });
 
   /* ---------- 14 sprint ---------- */
   const sprints = [
@@ -361,9 +402,9 @@
   /* ---------- C1 rubric map ---------- */
   const rub = [
     ["Implementasi UI dan Integrasi", "50%", "Arsitektur, BaseButton, User flow, State, API, Loading/Error/Empty (slide 7–12)"],
-    ["Testing dan Prinsip Desain Interaksi", "10%", "Heuristik (slide 6) dan Test case (slide 13)"],
+    ["Testing dan Prinsip Desain Interaksi", "10%", "Heuristik (slide 6), hasil uji dan temuan (slide 13–14)"],
     ["Oral Presentation / Pitch Deck", "20%", "Struktur 8 bagian deck ini dan demo live"],
-    ["Kinerja Tim dan Manajemen Proyek", "20%", "Identitas tim, Sprint dan Jira, GitHub, Kontribusi (slide 3, 14, 15, 16)"]
+    ["Kinerja Tim dan Manajemen Proyek", "20%", "Identitas tim, Sprint dan Jira, GitHub, Kontribusi (slide 3, 15, 16, 17)"]
   ];
   $("#rbT").innerHTML = `<div class="h">Komponen penilaian</div><div class="h">Bobot</div><div class="h">Dijawab di</div>` + rub.map(r => `<div class="w">${r[0]}</div><div class="pct">${r[1]}</div><div>${r[2]}</div>`).join("");
 })();

@@ -592,3 +592,69 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .shots img.on { opacity: 1; }
 /* footer kanan bawah dihapus atas permintaan */
 .s-foot { justify-content: flex-start; }
+
+/* ---------- slide hasil pengujian + temuan ---------- */
+.pill-s { font-family: var(--f-mono); font-weight: 600; font-size: 15px; padding: 5px 12px; border-radius: 8px; }
+.pill-s.ok { background: var(--ok-l); color: var(--ok); } .pill-s.bad { background: var(--bad-l); color: var(--bad); } .pill-s.wait { background: var(--warn-l); color: var(--warn); }
+.d { width: 14px; height: 14px; border-radius: 50%; flex: none; } .d.ok { background: var(--ok); } .d.bad { background: var(--bad); } .d.wait { background: #E0A63A; }
+.rs { display: grid; grid-template-columns: 500px minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; }
+.rs-l { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+.rs-sum { padding: 22px 26px; display: flex; align-items: center; gap: 26px; }
+.rs-sum .ring2 { width: 190px; height: 190px; align-self: auto; flex: none; } .rs-sum .ring2 b { font-size: 46px; } .rs-sum .ring2 small { font-size: 16px; }
+.rs-cnt { display: grid; gap: 10px; flex: 1; }
+.rs-cnt div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 14px; border-radius: 12px; }
+.rs-cnt dt { font-size: 18px; font-weight: 600; } .rs-cnt dd { font-family: var(--f-head); font-weight: 800; font-size: 30px; line-height: 1; }
+.rs-cnt .ok { background: var(--ok-l); color: var(--ok); } .rs-cnt .bad { background: var(--bad-l); color: var(--bad); } .rs-cnt .wait { background: var(--warn-l); color: var(--warn); }
+.rs-mod { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+#rsMods { display: grid; gap: 4px; }
+#rsMods button { display: grid; grid-template-columns: 196px 1fr 50px; gap: 12px; align-items: center; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid transparent; transition: background .2s; }
+#rsMods button:hover { background: var(--soft); } #rsMods button.is-on { background: var(--ink); color: #fff; }
+.mn { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; background: var(--soft); }
+.mb i { display: block; min-width: 0; } .mb .ok { background: var(--ok); } .mb .bad { background: var(--bad); } .mb .wait { background: #E0A63A; }
+.mc { font-family: var(--f-mono); font-size: 15px; text-align: right; color: var(--muted); } #rsMods button.is-on .mc { color: #C9CCE6; }
+.rs-list { padding: 20px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.rs-lh { display: flex; flex-direction: column; gap: 10px; }
+.rs-f { display: flex; gap: 6px; } .rs-f button { font-family: var(--f-mono); font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 10px; background: var(--soft); color: var(--muted); } .rs-f button.is-on { background: var(--brand); color: #fff; }
+#rsRows { display: grid; gap: 3px; align-content: start; overflow: hidden; }
+.trow, #tfList button { display: grid; grid-template-columns: 14px 64px 1fr; gap: 12px; align-items: center; text-align: left; padding: 8px 12px; border-radius: 10px; transition: background .2s; }
+.trow:hover, #tfList button:hover { background: var(--soft); } .trow.is-on, #tfList button.is-on { background: var(--ink); color: #fff; }
+.trow .id, #tfList .id { font-family: var(--f-mono); font-weight: 600; font-size: 14px; color: var(--brand); } .trow.is-on .id, #tfList .is-on .id { color: var(--brand-x); }
+.trow .v, #tfList .v { font-size: 16.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-none { padding: 30px 6px; font-size: 18px; color: var(--muted); }
+.rs-det, .tf-det { padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
+.dh { display: flex; justify-content: space-between; align-items: center; } .dh .id { font-family: var(--f-mono); font-weight: 600; font-size: 18px; color: var(--brand); }
+.rs-det h3, .tf-det h3 { font-family: var(--f-head); font-weight: 800; font-size: 32px; line-height: 1.15; }
+.meta { font-size: 16px; color: var(--muted); margin-top: -2px; }
+.rs-det dl, .tf-det dl { display: grid; gap: 12px; margin-top: 6px; }
+.rs-det dt, .tf-det dt { font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rs-det dd, .tf-det dd { font-size: 18px; line-height: 1.42; color: var(--ink); margin-top: 3px; }
+.how { align-self: flex-start; margin-top: auto; font-family: var(--f-mono); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 8px; background: var(--soft); color: var(--ink); }
+.how.backend { background: var(--warn-l); color: var(--warn); } .how.mock { background: var(--brand-l); color: var(--brand-d); }
+.tf { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: 26px; }
+.tf-l { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+.tf-how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.hw { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.hw b { display: block; font-family: var(--f-head); font-weight: 800; font-size: 38px; line-height: 1; color: var(--brand); } .hw span { font-size: 15px; color: var(--muted); line-height: 1.25; display: block; margin-top: 4px; }
+.hw.backend b { color: var(--warn); } .hw.backend { background: var(--warn-l); box-shadow: none; }
+#tfList { display: grid; gap: 4px; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 12px; align-content: start; }
+#tfList button { padding: 11px 12px; } #tfList .v { font-size: 17px; }
+
+/* perbaikan: daftar 45 baris bergulir di dalam kartu, teks panjang dibungkus */
+.rs { grid-template-rows: minmax(0, 1fr); }
+.rs-list, .rs-l, .rs-det, .tf-det { min-width: 0; }
+#rsRows { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.trow { flex: none; }
+.rs-det dl, .tf-det dl { grid-template-columns: minmax(0, 1fr); }
+.rs-det dd, .tf-det dd, .rs-det h3, .tf-det h3 { overflow-wrap: anywhere; }
+.rs-det .meta, .rs-det .dh { min-width: 0; }
+
+/* harapan yang direvisi (slide 13) dan kartu penjelasan (slide 14) */
+.rs-det .rv dt { color: var(--warn); }
+.rs-det .rv dd { color: var(--muted); font-size: 16px; }
+.tf-rev { padding: 20px 24px; background: var(--warn-l); box-shadow: none; }
+.tf-rev b { display: block; font-family: var(--f-head); font-weight: 800; font-size: 20px; color: #6B3F00; }
+.tf-rev p { font-size: 17px; line-height: 1.45; color: #6B3F00; margin-top: 6px; }
+.rs-det .fx dt { color: var(--ok); }
+.rs-det .fx dd { font-size: 16px; color: var(--muted); }
+.tf-rev .b2 { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(107,63,0,.25); }
